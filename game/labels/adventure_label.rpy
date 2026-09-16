@@ -1,4 +1,5 @@
 label adventure_label:
-    call screen viewport_example()
+    # show screen player_img()
+    call screen adventure_main_screen()
 
     jump main_loop

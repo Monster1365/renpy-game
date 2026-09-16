@@ -892,9 +892,9 @@ init python:
             }
 
     class Position:
-        def __init__(self):
-            self.x = 0
-            self.y = 0
+        def __init__(self, x=0, y=0):
+            self.x = x
+            self.y = y
 
         def getPositions(self):
             return (self.x, self.y)
@@ -914,6 +914,33 @@ init python:
 
         def setPositionY(self, y):
             self.y = y
+        
+        def addPosition(self, x, y):
+            self.x += x
+            self.y += y
+            # tmp = self.x + x
+            # self.x = 0 if tmp < 0 else tmp
+            # tmp = self.y + y
+            # self.y = 0 if tmp < 0 else tmp
+
+        def addPositionX(self, x):
+            self.x += x
+            # tmp = self.x + x
+            # self.x = 0 if tmp < 0 else tmp
+        
+        def addPositionY(self, y):
+            self.y += y
+            # tmp = self.y + y
+            # self.y = 0 if tmp < 0 else tmp
+        
+        def isPositions(self, x, y):
+            return True if abs(self.x - x) < 5 and abs(self.y - y) < 5 else False
+
+        def isPositionX(self, x):
+            return True if abs(self.x - x) < 5 else False
+
+        def isPositionY(self, y):
+            return True if abs(self.y - y) < 5 else False
 
     # 플레이어
     class Player:
@@ -927,7 +954,6 @@ init python:
             self.status = Status()
             self.times = Times()
             self.skill = Skill(schedule_options)
-            self.position = Position()
 
         def getRatingProp(self):
             return (self.status.hp, self.status.morality, self.status.stress)
@@ -1125,3 +1151,19 @@ init: # 렌파이에 저장되는 동적 변수
 
     ## 이미지 불러오는 방식
     # image background = "assets/images/background.jpg"
+
+################################################################################
+## 무사수행 관련
+################################################################################
+    define SCALE = 5
+    define MAP_WITH = X_FULL*SCALE
+    define MAP_HEIGHT = Y_FULL*SCALE
+    define CAMERA_WIDTH = X_FULL
+    define CAMERA_HEIGHT = Y_FULL
+    define STEP = 30
+    
+    # 차라리 각 Position 객체마다 최대값 최소값 갖게하면...
+    default map_position = Position(0, 0)
+    default camera_position = Position(0, 0)
+    default center_position = Position(camera_position.x+CAMERA_WIDTH/2, camera_position.y+CAMERA_HEIGHT/2)
+    default player_position = Position(x=camera_position.x + CAMERA_WIDTH/2, y=camera_position.y + CAMERA_HEIGHT/2)

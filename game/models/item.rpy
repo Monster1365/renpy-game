@@ -1,5 +1,5 @@
-## 플레이어가 가진 아이템 하나의 상태
-## 이름, 가격 같은 고정 정보는 data/item_data.rpy에서 name으로 찾는다.
+# 플레이어가 가진 아이템 하나의 상태
+# 이름, 가격 같은 고정 정보는 data/item_data.rpy에서 name으로 찾는다.
 
 init python:
 

@@ -1,9 +1,9 @@
-## 화면의 버튼이 부르는 함수
-## 사용 예: action Function(add_schedule, "study1")
+# 화면의 버튼이 부르는 함수
+# 사용 예: action Function(add_schedule, "study1")
 
 init python:
 
-## 스케줄 ######################################################################
+# 스케줄 ######################################################################
 
     def clear_schedules():
         renpy.store.schedule_queue = []
@@ -48,7 +48,7 @@ init python:
             available += [name for name, needed in schedules.items() if needed == shown_level]
         return available
 
-## 외출 ########################################################################
+# 외출 ########################################################################
 
     def can_buy(item_name):
         return player.profile.money >= item_data[item_name]["price"]

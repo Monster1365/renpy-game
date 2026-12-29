@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 1040 900" width="1040" height="900" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" role="img" aria-label="labels가 화면을 부르고, 화면이 core를 부르고, core가 data를 읽어 state를 바꾸면 화면에 다시 표시되는 5층 구조"><style>text{fill:#1d1b45}.t{font-size:16px;font-weight:700}.n{font-size:14px;font-weight:600}.s,.l{font-size:13px}.m{text-anchor:middle}.e{text-anchor:end}.b{fill:#fff;stroke:#1d1b45;stroke-width:1.2}.c{fill:none;stroke:#1d1b45;stroke-width:.8}.d{stroke-dasharray:4 4}.a{fill:none;stroke:#1d1b45;stroke-width:1.5}.k{stroke:#c2185b;stroke-width:2.2}</style><rect x="-20" y="-20" width="1040" height="900" fill="#fff"/><defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#1d1b45"/></marker><marker id="h2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c2185b"/></marker></defs><rect x="0" y="0" width="1000" height="150" rx="6" fill="#d9dcff"/><text x="16" y="30" class="t">진행 순서</text><text x="16" y="50" class="s">labels, main</text>
+<rect x="0" y="210" width="1000" height="170" rx="6" fill="#ffd5d5"/><text x="16" y="240" class="t">화면</text><text x="16" y="260" class="s">screens</text>
+<rect x="0" y="440" width="1000" height="100" rx="6" fill="#a9a7f0"/><text x="16" y="470" class="t">규칙과 계산</text><text x="16" y="490" class="s">core</text>
+<rect x="0" y="600" width="1000" height="110" rx="6" fill="#b5ebe8"/><text x="16" y="630" class="t">상태</text><text x="16" y="650" class="s">state, models</text>
+<rect x="0" y="770" width="1000" height="90" rx="6" fill="#c9ffca"/><text x="16" y="800" class="t">고정 데이터</text><text x="16" y="820" class="s">data</text>
+<rect x="150" y="75" width="110" height="54" rx="5" class="b"/>
+<text x="205.0" y="98" class="n m">main</text>
+<text x="205.0" y="116" class="s m">start</text>
+<rect x="330" y="75" width="140" height="54" rx="5" class="b"/>
+<text x="400.0" y="98" class="n m">init_setting</text>
+<text x="400.0" y="116" class="s m">이름, 프롤로그</text>
+<rect x="530" y="75" width="120" height="54" rx="5" class="b"/>
+<text x="590.0" y="98" class="n m">main_loop</text>
+<text x="590.0" y="116" class="s m">반복</text>
+<rect x="710" y="75" width="125" height="54" rx="5" class="b"/>
+<text x="772.5" y="98" class="n m">actions_label</text>
+<text x="772.5" y="116" class="s m">팝업 열고 닫기</text>
+<rect x="870" y="75" width="115" height="54" rx="5" class="b"/>
+<text x="927.5" y="98" class="n m">adventure</text>
+<text x="927.5" y="116" class="s m">무사수행</text>
+<path d="M260 102H328" class="a" marker-end="url(#h)"/>
+<text x="283" y="94" class="l ">call</text>
+<path d="M205 75V38H570V73" class="a" marker-end="url(#h)"/>
+<text x="300" y="30" class="l ">설정이 끝나면 jump</text>
+<path d="M710 102H652" class="a" marker-end="url(#h)"/>
+<text x="668" y="94" class="l ">복귀</text>
+<path d="M927 75V38H610V73" class="a" marker-end="url(#h)"/>
+<text x="760" y="30" class="l ">복귀</text>
+<rect x="150" y="240" width="150" height="115" rx="5" class="b"/>
+<text x="225.0" y="284.5" class="n m">main_screen</text>
+<text x="225.0" y="302.5" class="s m">날짜, 돈, 이름</text>
+<text x="225.0" y="320.5" class="s m">메뉴, 설정 버튼</text>
+<rect x="330" y="225" width="480" height="140" rx="5" class="b"/><text x="346" y="250" class="n">plain_screen</text><text x="452" y="250" class="s">팝업 바탕, 뒤로 가기 처리</text>
+<rect x="343" y="268" width="86" height="78" rx="5" class="c"/>
+<text x="386.0" y="303" class="n m">status</text>
+<text x="386.0" y="321" class="s m">스탯</text>
+<rect x="435" y="268" width="86" height="78" rx="5" class="c"/>
+<text x="478.0" y="303" class="n m">schedule</text>
+<text x="478.0" y="321" class="s m">예약, 실행</text>
+<rect x="527" y="268" width="86" height="78" rx="5" class="c"/>
+<text x="570.0" y="303" class="n m">inventory</text>
+<text x="570.0" y="321" class="s m">아이템</text>
+<rect x="619" y="268" width="86" height="78" rx="5" class="c"/>
+<text x="662.0" y="303" class="n m">outing</text>
+<text x="662.0" y="321" class="s m">상점, 입장</text>
+<rect x="711" y="268" width="86" height="78" rx="5" class="c"/>
+<text x="754.0" y="303" class="n m">preferences</text>
+<text x="754.0" y="321" class="s m">설정</text>
+<rect x="840" y="240" width="145" height="115" rx="5" class="b"/>
+<text x="912.5" y="284.5" class="n m">adventure_main</text>
+<text x="912.5" y="302.5" class="s m">맵, 플레이어</text>
+<text x="912.5" y="320.5" class="s m">방향키 입력</text>
+<path d="M190 129V238" class="a" marker-end="url(#h)"/>
+<text x="197" y="187" class="l ">show</text>
+<path d="M270 240V196H740V131" class="a" marker-end="url(#h)"/>
+<text x="400" y="189" class="l ">메뉴 버튼으로 Jump</text>
+<path d="M785 129V223" class="a" marker-end="url(#h)"/>
+<text x="793" y="166" class="l ">call screen</text>
+<path d="M662 268V206H890V131" class="a" marker-end="url(#h)"/>
+<text x="897" y="187" class="l">입장</text>
+<path d="M950 129V238" class="a" marker-end="url(#h)"/>
+<rect x="390" y="462" width="170" height="56" rx="5" class="b"/>
+<text x="475.0" y="486" class="n m">actions</text>
+<text x="475.0" y="504" class="s m">버튼이 부르는 함수</text>
+<rect x="630" y="462" width="170" height="56" rx="5" class="b"/>
+<text x="715.0" y="486" class="n m">schedule_manager</text>
+<text x="715.0" y="504" class="s m">스탯, 날짜 계산</text>
+<rect x="835" y="462" width="130" height="56" rx="5" class="b"/>
+<text x="900.0" y="486" class="n m">adventure_logic</text>
+<text x="900.0" y="504" class="s m">이동, 카메라</text>
+<path d="M475 365V460" class="a" marker-end="url(#h)"/>
+<text x="484" y="415" class="l ">run_schedules, buy_item</text>
+<path d="M560 490H628" class="a" marker-end="url(#h)"/>
+<text x="581" y="482" class="l ">실행</text>
+<path d="M900 355V460" class="a" marker-end="url(#h)"/>
+<text x="892" y="415" class="l e">매 프레임</text>
+<rect x="150" y="625" width="140" height="60" rx="5" class="b"/>
+<text x="220.0" y="651" class="n m">models</text>
+<text x="220.0" y="669" class="s m">클래스 정의</text>
+<rect x="340" y="618" width="600" height="74" rx="5" class="b"/><text x="356" y="660" class="n">state</text>
+<rect x="415" y="633" width="75" height="44" rx="5" class="c"/>
+<text x="452.5" y="660" class="n m">player</text>
+<rect x="498" y="633" width="90" height="44" rx="5" class="c"/>
+<text x="543.0" y="660" class="n m">inventory</text>
+<rect x="596" y="633" width="135" height="44" rx="5" class="c"/>
+<text x="663.5" y="660" class="n m">schedule_queue</text>
+<rect x="739" y="633" width="185" height="44" rx="5" class="c"/>
+<text x="831.5" y="660" class="n m">player_position</text>
+<path d="M290 655H338" class="a" marker-end="url(#h)"/>
+<text x="300" y="647" class="l ">생성</text>
+<path d="M475 518V616" class="a" marker-end="url(#h)"/>
+<path d="M715 518V616" class="a" marker-end="url(#h)"/>
+<path d="M890 518V616" class="a" marker-end="url(#h)"/>
+<text x="484" y="575" class="l">값 변경</text>
+<path d="M360 618V367" class="a k" marker-end="url(#h2)"/>
+<text x="350" y="424" class="l e">화면에 표시</text>
+<path d="M360 402H225V357" class="a k" marker-end="url(#h2)"/>
+<rect x="150" y="787" width="130" height="56" rx="5" class="b"/>
+<text x="215.0" y="811" class="n m">schedule_data</text>
+<text x="215.0" y="829" class="s m">스케줄 16종</text>
+<rect x="292" y="787" width="120" height="56" rx="5" class="b"/>
+<text x="352.0" y="811" class="n m">item_data</text>
+<text x="352.0" y="829" class="s m">아이템 20종</text>
+<rect x="424" y="787" width="120" height="56" rx="5" class="b"/>
+<text x="484.0" y="811" class="n m">outing_data</text>
+<text x="484.0" y="829" class="s m">장소 3곳</text>
+<rect x="556" y="787" width="110" height="56" rx="5" class="b"/>
+<text x="611.0" y="811" class="n m">constants</text>
+<text x="611.0" y="829" class="s m">상수</text>
+<rect x="690" y="787" width="130" height="56" rx="5" class="b d"/>
+<text x="755.0" y="811" class="n m">monster_data</text>
+<text x="755.0" y="829" class="s m">아직 안 씀</text>
+<rect x="832" y="787" width="130" height="56" rx="5" class="b d"/>
+<text x="897.0" y="811" class="n m">character_data</text>
+<text x="897.0" y="829" class="s m">아직 안 씀</text>
+<path d="M978 540V768" class="a" marker-end="url(#h)"/>
+<text x="970" y="745" class="l e">읽기</text></svg>

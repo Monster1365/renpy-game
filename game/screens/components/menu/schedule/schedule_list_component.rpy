@@ -1,5 +1,5 @@
-## 한 분류의 스케줄 버튼 목록. 누르면 예약 목록에 추가된다.
-## category: "study" / "rest" / "adventure"
+# 한 분류의 스케줄 버튼 목록. 누르면 예약 목록에 추가된다.
+# category: "study" / "rest" / "adventure"
 
 screen schedule_list_component(category):
     vpgrid:

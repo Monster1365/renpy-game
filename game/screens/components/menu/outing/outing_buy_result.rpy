@@ -1,4 +1,4 @@
-## 식사 결과창 - core/actions.rpy의 buy_item()이 띄운다.
+# 식사 결과창 - core/actions.rpy의 buy_item()이 띄운다.
 
 screen outing_buy_result():
     button:

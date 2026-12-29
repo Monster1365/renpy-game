@@ -1,7 +1,7 @@
-## 게임 시작 설정
-## 오프닝 -> 이름 -> 생일 -> 프롤로그. main.rpy의 start에서 부른다.
+# 새 게임의 초기 설정: 오프닝, 이름, 생일, 프롤로그
 
-# 건너뛸지 묻는 화면. 건너뛰면 True를 반환한다.
+# 다음 장면을 건너뛸지 묻는 선택지. 건너뛰면 True, 아니면 False를 반환한다.
+# 저장되는 변수는 바뀌지 않고 결말에도 영향이 없다.
 screen confirm_skip():
     hbox:
         spacing 10
@@ -12,24 +12,28 @@ screen confirm_skip():
             text "스킵 no"
             action Return(False)
 
+# 장면: 오프닝, 이름 정하기, 생일 정하기, 아이를 맡게 되는 프롤로그
+# 진입: main.rpy의 start에서 call
+# 다음: return으로 start에 돌아간다.
 label init_setting_label:
 
-    # 오프닝
+    # 오프닝 (건너뛰어도 바뀌는 변수는 없다)
     call screen confirm_skip
     if not _return:
         system "opening"
         call screen opening_screen
 
-    # 이름 정하기. 빈칸이면 기본 이름을 쓴다.
+    # 이름 정하기: player.profile.name이 바뀐다. 빈칸이면 "name"을 쓴다.
     $ player.profile.name = renpy.input("당신의 이름은 무엇인가요?", default="name").strip() or "name"
     call screen select_name_screen
 
-    # 생일 정하기 (todo: 입력받아 player.profile.birthday에 저장)
+    # 생일 정하기 (건너뛰어도 바뀌는 변수는 없다)
+    # TODO: 생일을 입력받아 player.profile.birthday에 저장
     call screen confirm_skip
     if not _return:
         call screen select_birthday_screen
 
-    # 프롤로그
+    # 프롤로그 (건너뛰면 바로 start로 돌아간다. 바뀌는 변수는 없다)
     call screen confirm_skip
     if _return:
         return

@@ -1,11 +1,11 @@
-## 팝업의 바탕 화면
-##
-## inner_screen에 이름을 넣은 화면을 반투명 배경 위에 띄운다.
-## 예: call screen plain_screen("status_component")
-##
-## 배경을 클릭하면 한 단계 뒤로 가고, 더 돌아갈 단계가 없으면 팝업을 닫는다.
-## 팝업 안쪽 클릭이 배경까지 전달되지 않도록, 안쪽 화면은
-## action NullAction()인 button으로 감싼다.
+# 팝업의 바탕 화면
+
+# inner_screen에 이름을 넣은 화면을 반투명 배경 위에 띄운다.
+# 예: call screen plain_screen("status_component")
+#
+# 배경을 클릭하면 한 단계 뒤로 가고, 더 돌아갈 단계가 없으면 팝업을 닫는다.
+# 팝업 안쪽 클릭이 배경까지 전달되지 않도록, 안쪽 화면은
+# action NullAction()인 button으로 감싼다.
 
 screen plain_screen(inner_screen):
 

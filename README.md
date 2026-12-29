@@ -14,26 +14,14 @@
 | `game/labels/` | 화면을 부르는 순서 |
 | `game/screens/` | 화면에 보이는 것 |
 
-## 코드의 관계
+## 아키텍처
 
-```
-main.rpy (start)
- ├ labels/init_setting_label    이름, 생일, 프롤로그
- └ core/main_loop  <──────────────────────────────┐
-     │ 메뉴 버튼 클릭                              │
-     └ labels/actions_label                       │
-         └ screens/plain_screen (팝업 바탕)        │
-             ├ status_component                   │
-             ├ inventory_component                │
-             ├ schedule_component                 │
-             │   └ core/actions (run_schedules)   │
-             │       └ core/schedule_manager      │
-             └ outing_component                   │
-                 ├ core/actions (buy_item)        │
-                 └ labels/adventure_label         │
-                     └ core/adventure_logic       │
-         팝업이 닫히면 ───────────────────────────┘
-```
+![프로젝트 아키텍처](docs/architecture.svg)
+
+- 화살표는 부르거나 이동하는 방향이다.
+- 분홍 선은 상태가 화면에 표시되는 길이다. `adventure_main`도 같은 방식으로 좌표를 읽는다.
+- 점선 상자는 데이터만 있고 아직 게임에서 쓰지 않는다.
+- 화면이 `data/`를 직접 읽는 선(아이템 이름, 스케줄 제목 등)은 생략했다.
 
 화면은 `core/`의 함수를 부르고, `core/`는 `data/`를 읽어 `state.rpy`의 변수를 바꾼다.
 
@@ -44,3 +32,7 @@ main.rpy (start)
 - 맵 이미지 교체: `data/constants.rpy`의 `MAP_IMAGE_WIDTH`, `MAP_IMAGE_HEIGHT`도 함께 고친다.
 
 `game/assets/`는 Git에 올라가지 않으므로, 새로 클론하면 이미지를 따로 넣어야 한다.
+
+## 주석 규칙
+
+[CLAUDE.md](CLAUDE.md)에 있다. 파일을 옮기거나 호출 관계를 바꾸면 `docs/architecture.svg`도 함께 고친다.

@@ -1,4 +1,4 @@
-## 측면의 메뉴
+# 측면의 메뉴
 
 screen menu_component():
     vbox:

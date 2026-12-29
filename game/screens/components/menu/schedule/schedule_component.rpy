@@ -1,13 +1,13 @@
-## schedule 팝업
-##
-## 왼쪽  : 예약한 스케줄 목록과 버튼 설명
-## 오른쪽: 상태에 따라 셋 중 하나
-##   1. 분류를 골랐다            -> 그 분류의 스케줄 버튼과 "삭제하기"
-##   2. 예약이 꽉 찼다 (3개)     -> "돌아가기" / "실행하기"
-##   3. 그 외                    -> 분류 선택 (학습 / 휴식 / 무사수행)
+# schedule 팝업
+
+# 왼쪽  : 예약한 스케줄 목록과 버튼 설명
+# 오른쪽: 상태에 따라 셋 중 하나
+#   1. 분류를 골랐다            -> 그 분류의 스케줄 버튼과 "삭제하기"
+#   2. 예약이 꽉 찼다 (3개)     -> "돌아가기" / "실행하기"
+#   3. 그 외                    -> 분류 선택 (학습 / 휴식 / 무사수행)
 
 screen schedule_component():
-    # 예약이 꽉 찬 뒤 "돌아가기"를 눌러 고치는 중인지
+    # 예약이 꽉 찬 뒤 "돌아가기"를 눌러 고치는 중인지: True / False
     default is_editing = False
 
     $ is_full = len(schedule_queue) >= MAX_SCHEDULES
@@ -87,6 +87,9 @@ screen schedule_component():
                             action [Function(remove_last_schedule), SetLocalVariable("is_editing", False)]
 
             # 2. 실행 확인
+            # 돌아가기: is_editing만 바뀐다.
+            # 실행하기: 스탯, 숙련도, 날짜가 바뀐다. (core/schedule_manager.rpy)
+            #           결말 조건이 정해지면 이 값들이 영향을 줄 수 있다.
             elif is_full and not is_editing:
                 vbox:
                     spacing 10
@@ -98,7 +101,7 @@ screen schedule_component():
                         Function(run_schedules),
                     ])
 
-            # 3. 분류 선택
+            # 3. 분류 선택: selected_schedule_category가 바뀐다. 결말에는 영향이 없다.
             else:
                 vbox:
                     spacing 10

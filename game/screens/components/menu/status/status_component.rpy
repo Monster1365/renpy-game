@@ -1,5 +1,5 @@
-## status 팝업
-## 표시할 스탯의 이름과 순서는 data/constants.rpy의 STATUS_LABELS에 있다.
+# status 팝업
+# 표시할 스탯의 이름과 순서는 data/constants.rpy의 STATUS_LABELS에 있다.
 
 screen status_component():
     button:

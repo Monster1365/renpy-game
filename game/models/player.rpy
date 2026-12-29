@@ -1,10 +1,10 @@
-## 플레이어 관련 클래스
-##
-## Player
-##  ├ profile : Profile   이름, 나이, 돈
-##  ├ status  : Status    체력, 지력 등의 스탯
-##  ├ date    : GameDate  게임 날짜
-##  └ skill   : Skill     스케줄 숙련도
+# 플레이어 관련 클래스
+
+# Player
+#  ├ profile : Profile   이름, 나이, 돈
+#  ├ status  : Status    체력, 지력 등의 스탯
+#  ├ date    : GameDate  게임 날짜
+#  └ skill   : Skill     스케줄 숙련도
 
 init python:
 

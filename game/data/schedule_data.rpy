@@ -1,14 +1,14 @@
-## 스케줄 데이터
-##
-## 사용처: core/schedule_manager.rpy (계산), screens/components/menu/schedule (화면)
-##
-## category    : 숙련도 종류. Skill.levels의 키와 같다. (휴식은 숙련도가 없다)
-## level       : 이 스케줄이 열리는 숙련도 레벨
-## status      : 하루 스탯 변화량 [최소, 최대]
-## requirement : 이 스탯이 value 이상이면 좋은 결과가 나온다. (휴식에는 없다)
-##
-## 무사수행 스케줄은 아직 없다. category가 "adventure"인 항목을 추가하면
-## 스케줄 화면의 "무사수행" 버튼이 자동으로 켜진다.
+# 스케줄 데이터
+
+# 사용처: core/schedule_manager.rpy (계산), screens/components/menu/schedule (화면)
+#
+# category    : 숙련도 종류. Skill.levels의 키와 같다. (휴식은 숙련도가 없다)
+# level       : 이 스케줄이 열리는 숙련도 레벨
+# status      : 하루 스탯 변화량 [최소, 최대]
+# requirement : 이 스탯이 value 이상이면 좋은 결과가 나온다. (휴식에는 없다)
+#
+# TODO: 무사수행 스케줄이 아직 없다. category가 "adventure"인 항목을 추가하면
+# 스케줄 화면의 "무사수행" 버튼이 자동으로 켜진다.
 
 init python:
     # 숙련도와 성공 판정이 없는 휴식 스케줄

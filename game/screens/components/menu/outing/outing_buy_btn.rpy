@@ -1,5 +1,5 @@
-## 구매 확인창
-## 가진 돈이 모자라면 구매 버튼이 눌리지 않는다.
+# 구매 확인창
+# 가진 돈이 모자라면 구매 버튼이 눌리지 않는다.
 
 screen outing_buy_btn(item_name):
     $ affordable = can_buy(item_name)
@@ -21,6 +21,8 @@ screen outing_buy_btn(item_name):
                     ysize 80
                     align (0.5, 0.5)
 
+                    # 구매: player의 돈이 줄고, 음식이면 스탯이, 나머지는 inventory가 바뀐다.
+                    #       결말 조건이 정해지면 이 값들이 영향을 줄 수 있다.
                     if affordable:
                         text "구매"
                         background "#4de342"

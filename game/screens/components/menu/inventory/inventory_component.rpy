@@ -1,8 +1,8 @@
-## inventory 팝업
-## 탭(소지품 / 장비)을 고르면 그 종류의 아이템을 보여준다.
+# inventory 팝업
+# 탭(소지품 / 장비)을 고르면 그 종류의 아이템을 보여준다.
 
 screen inventory_component():
-    # item_data의 type과 같은 값
+    # 열려 있는 탭. item_data의 type과 같은 값: "belongings" (소지품) / "clothes" (장비)
     default selected_tab = "belongings"
 
     button:

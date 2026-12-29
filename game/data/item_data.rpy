@@ -1,11 +1,11 @@
-## 아이템 데이터
-##
-## 플레이어가 가진 개수는 여기가 아니라 state.rpy의 inventory에 저장된다.
-##
-## type     : 인벤토리 탭 ("belongings" 소지품 / "clothes" 장비)
-## category : 얻는 곳 ("restaurant" / "general_store" / "monster_drop")
-## price    : 사는 가격, sell: 파는 가격
-## status   : 사용하거나 장착했을 때의 스탯 변화량
+# 아이템 데이터
+
+# 플레이어가 가진 개수는 여기가 아니라 state.rpy의 inventory에 저장된다.
+#
+# type     : 인벤토리 탭 ("belongings" 소지품 / "clothes" 장비)
+# category : 얻는 곳 ("restaurant" / "general_store" / "monster_drop")
+# price    : 사는 가격, sell: 파는 가격
+# status   : 사용하거나 장착했을 때의 스탯 변화량
 
 init python:
     item_data = {

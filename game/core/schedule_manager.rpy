@@ -1,14 +1,14 @@
-## 스케줄 실행 로직 (스탯 계산, 날짜 진행, 숙련도)
-##
-## 화면에서 직접 부르지 않고 actions.rpy의 run_schedules()를 거친다.
-##
-## 스케줄 하나(7일)의 흐름: ScheduleManager.run()
-##   update_status()            바뀌는 스탯마다
-##     └ roll_amount()          하루치 변화량을 정한다
-##         ├ roll_grade()       1) 등급: fail / normal / good / best
-##         └ amount_for_grade() 2) 등급에 맞는 숫자
-##   player.skill.record()      숙련도
-##   player.date.advance()      날짜
+# 스케줄 실행 로직 (스탯 계산, 날짜 진행, 숙련도)
+
+# 화면에서 직접 부르지 않고 actions.rpy의 run_schedules()를 거친다.
+#
+# 스케줄 하나(7일)의 흐름: ScheduleManager.run()
+#   update_status()            바뀌는 스탯마다
+#     └ roll_amount()          하루치 변화량을 정한다
+#         ├ roll_grade()       1) 등급: fail / normal / good / best
+#         └ amount_for_grade() 2) 등급에 맞는 숫자
+#   player.skill.record()      숙련도
+#   player.date.advance()      날짜
 
 init python:
 
@@ -24,11 +24,11 @@ init python:
             """스케줄 하나를 실행하고 결과를 반환한다."""
             start_date = player.date.to_text()
 
-            # todo: 스케줄 시작 전 이벤트 검사
+            # TODO: 스케줄 시작 전 이벤트 검사
             status_result = self.update_status(schedule)
             player.skill.record(schedule)
             player.date.advance(DAYS_PER_SCHEDULE)
-            # todo: 스케줄이 끝난 뒤 이벤트 검사
+            # TODO: 스케줄이 끝난 뒤 이벤트 검사
 
             return {
                 "schedule": schedule,

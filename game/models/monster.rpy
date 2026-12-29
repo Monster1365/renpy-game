@@ -1,5 +1,5 @@
-## 몬스터 클래스 초안 (아직 사용하지 않음)
-## 데이터는 data/monster_data.rpy에 있다.
+# 몬스터 클래스 초안 (아직 사용하지 않음)
+# 데이터는 data/monster_data.rpy에 있다.
 
 init python:
 
@@ -18,12 +18,12 @@ init python:
             """방어력을 뺀 만큼 체력이 깎인다."""
             self.hp = max(0, self.hp - max(0, damage - self.defense))
 
-        # todo: 전투를 만들 때 구현
+        # TODO: 전투를 만들 때 구현. 필요한 에셋: 몬스터 이미지, 전투 효과음
         def attack(self):
             pass
 
         def drop_money(self):
-            pass # money 범위에서 랜덤
+            pass # TODO: money 범위에서 랜덤
 
         def drop_item(self):
-            pass # drop 목록에서 랜덤
+            pass # TODO: drop 목록에서 랜덤

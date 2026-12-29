@@ -1,5 +1,5 @@
-## 오프닝 화면 (임시) - init_setting_label에서 부른다.
-## 프롤로그 대사는 labels/init_setting_label.rpy에 있다.
+# 오프닝 화면. init_setting_label에서 부른다.
+# TODO: 1초 뒤 닫히는 임시 화면이다. 필요한 에셋: 오프닝 영상 또는 이미지, 배경음악
 
 screen opening_screen():
     frame:

@@ -1,8 +1,8 @@
 ## 기본 변수 설정
-## 메모 1. 딕셔너리 data: 변하지 않는 상태나 정보값에 대한 정적 데이터를 담는 용도
-## 메모 2. 객체: 변하는 상태, 행동을 관리하기 위한 용도
-## 메모 3. DB: 객체를 생성하고 초기화하기 위한 용도
+## 딕셔너리 옵션은 게임 내 변하지 않는 기본 상수를 딕셔너리로 정리한 것이다.
+## 클래스 정의는 게임 내 고유한 상태를 가지는 객체를 만드는 클래스를 정의한 것이다.
 #
+
 init python:
 ################################################################################
 ## 딕셔너리 옵션
@@ -722,7 +722,7 @@ init python:
     }
 
 ################################################################################
-## 객체 정의
+## 클래스 정의
 ################################################################################
     # 플레이어 정적 데이터
     class Profile:
@@ -991,6 +991,7 @@ init python:
         def dropItem(self):
             pass # 랜덤함수
     
+    # 인상도
     class Impression:
         def __init__(self, relation, affection):
             self.relation = relation
@@ -1006,6 +1007,7 @@ init python:
             else:
                 self.affection = tmp
 
+    # 호감도
     class Relationship:
         def __init__(self, relation, affection):
             self.relation = relation
@@ -1054,7 +1056,7 @@ init: # 렌파이에 저장되는 동적 변수
     # 환경변수 설정
     define TIME_DISPLAY = "days" # or weeks
 
-    # 기본 설정 값김
+    # 게임 날짜 기본 설정 값
     define MAX_YEAR = 2
     define MAX_MONTH = 12
     define MAX_DAY = 21
@@ -1162,8 +1164,10 @@ init: # 렌파이에 저장되는 동적 변수
     define CAMERA_HEIGHT = Y_FULL
     define STEP = 30
     
-    # 차라리 각 Position 객체마다 최대값 최소값 갖게하면...
+    # 카메라 좌표계
     default map_position = Position(0, 0)
+
+    # 맵좌표계
     default camera_position = Position(0, 0)
     default center_position = Position(camera_position.x+CAMERA_WIDTH/2, camera_position.y+CAMERA_HEIGHT/2)
     default player_position = Position(x=camera_position.x + CAMERA_WIDTH/2, y=camera_position.y + CAMERA_HEIGHT/2)

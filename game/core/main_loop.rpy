@@ -1,4 +1,6 @@
 ## 게임의 메인 루프
+# 엔딩 조건 검사
+
 label main_loop:
     
     system "main_loop 입니다."

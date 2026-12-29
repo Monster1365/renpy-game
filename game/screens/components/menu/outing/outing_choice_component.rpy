@@ -1,4 +1,9 @@
-screen outing_choice_component(select):
+## 고른 장소의 내용
+## 상점이면 파는 아이템 목록, 무사수행이면 입장 버튼을 보여준다.
+
+screen outing_choice_component(outing):
+    $ category = outing_options[outing]["category"]
+
     button:
         align (0.05, 0.9)
         action NullAction()
@@ -6,45 +11,31 @@ screen outing_choice_component(select):
         frame:
             style "outing_choice_cmp_frame"
 
-            if outing_options[select]["category"] == "general_store":
-                vpgrid:
-                    cols 3
-                    spacing 10
-                    xalign 0.5
-
-                    for key, value in item_data.items():
-                        if value["category"] == outing_options[select]["category"]:
-                            button:
-                                style "outing_choice_cmp_button"
-                                text [value["title"]]
-                                # action [SetVariable("outingSelect", ""), Return()]
-                                action [SetVariable("outingItemSelect", key), Hide("outing_component"), Show("outing_buy_btn", item=key)]
-            elif outing_options[select]["category"] == "restaurant":
-                vpgrid:
-                    cols 2
-                    spacing 10
-                    xalign 0.5
-
-                    for key, value in item_data.items():
-                        if value["category"] == outing_options[select]["category"]:
-                            button:
-                                style "outing_choice_cmp_button"
-                                text [value["title"]]
-                                # action [SetVariable("outingSelect", ""), Return()]
-                                action [SetVariable("outingItemSelect", key), Hide("outing_component"), Show("outing_buy_btn", item=key)]
-            else:
+            if category == "adventure":
                 button:
                     align (0.5, 0.5)
                     xsize 200
                     ysize 100
                     background "#ceb1fc"
-                    
+
                     text "test"
                     action [
-                        SetVariable("outingSelect", ""),
-                        Hide("outing_component"),
+                        SetVariable("selected_outing", ""),
+                        SetVariable("is_visible_menu", True),
                         Hide("plain_screen"),
                         Hide("main_screen"),
-                        SetVariable("is_visible_menu", True),
-                        Jump("adventure_label")
+                        Jump("adventure_label"),
                     ]
+
+            else:
+                vpgrid:
+                    cols (2 if category == "restaurant" else 3)
+                    spacing 10
+                    xalign 0.5
+
+                    for name, item in item_data.items():
+                        if item["category"] == category:
+                            button:
+                                style "outing_choice_cmp_button"
+                                text item["title"]
+                                action [SetVariable("selected_outing_item", name), Show("outing_buy_btn", item_name=name)]

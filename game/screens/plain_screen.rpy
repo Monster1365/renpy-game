@@ -1,41 +1,37 @@
-## 아무 배경이나 누르면 닫히는 스크린
-## Show("plain_screen", inner_frame="test_cmp")로 호출가능
-## inner_frame에는 plain_screen위에 뛰울 팝업UI의 스크린 이름을 넣어주면 됌
-#
-#
+## 팝업의 바탕 화면
+##
+## inner_screen에 이름을 넣은 화면을 반투명 배경 위에 띄운다.
+## 예: call screen plain_screen("status_component")
+##
+## 배경을 클릭하면 한 단계 뒤로 가고, 더 돌아갈 단계가 없으면 팝업을 닫는다.
+## 팝업 안쪽 클릭이 배경까지 전달되지 않도록, 안쪽 화면은
+## action NullAction()인 button으로 감싼다.
 
 screen plain_screen(inner_screen):
 
     button:
-        if inner_screen == "schedule_component" and scheduleSelect:
-            action SetScreenVariable("scheduleSelect", "")
+        # 스케줄: 분류 안 -> 분류 선택
+        if inner_screen == "schedule_component" and selected_schedule_category:
+            action SetVariable("selected_schedule_category", "")
 
+        # 스케줄: 분류 선택 -> 닫기 (예약한 스케줄도 비운다)
         elif inner_screen == "schedule_component":
-            action [
-                Function(clearSchedule),
-                Hide(inner_screen),
-                Hide("plain_screen"),
-                Return()
-            ]
+            action [Function(clear_schedules), Hide("plain_screen"), Return()]
 
-        elif inner_screen == "outing_component" and outingSelect and not outingItemSelect:
-            action SetVariable("outingSelect", "")
-        
-        elif inner_screen == "outing_component" and outingItemSelect and outing_buy_result_frame:
-            action [SetVariable("outing_buy_result_frame", False), SetVariable("outing_buy_btn_text", "정말 구매하시겠습니까?"), Hide("outing_buy_result")]
-        
-        elif inner_screen == "outing_component" and outingItemSelect and not canBuy:
-            action [SetVariable("canBuy", True), Hide("outing_buy_btn")]
-        
-        elif inner_screen == "outing_component" and outingItemSelect:
-            action [SetVariable("outingItemSelect", ""), Hide("outing_buy_btn")]
+        # 외출: 식사 결과창 -> 구매창
+        elif inner_screen == "outing_component" and meal_result:
+            action [SetVariable("meal_result", []), Hide("outing_buy_result")]
+
+        # 외출: 구매창 -> 아이템 목록
+        elif inner_screen == "outing_component" and selected_outing_item:
+            action [SetVariable("selected_outing_item", ""), Hide("outing_buy_btn")]
+
+        # 외출: 아이템 목록 -> 장소 선택
+        elif inner_screen == "outing_component" and selected_outing:
+            action SetVariable("selected_outing", "")
 
         else:
-            action [
-                Hide(inner_screen),
-                Hide("plain_screen"),
-                Return()
-            ]
+            action [Hide("plain_screen"), Return()]
 
         frame:
             xfill True

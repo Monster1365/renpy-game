@@ -1,4 +1,6 @@
-screen outing_buy_result:
+## 식사 결과창 - core/actions.rpy의 buy_item()이 띄운다.
+
+screen outing_buy_result():
     button:
         align (0.5, 0.8)
         action NullAction()
@@ -10,12 +12,8 @@ screen outing_buy_result:
                 ysize 200
                 spacing 3
 
-                for i in outing_buy_result:
+                for name, amount in meal_result:
                     frame:
                         xsize 500
                         ysize 50
-                        hbox:
-                            spacing 10
-                            text i[0]
-                            text "="
-                            text i[1]
+                        text "[name] = [amount]"

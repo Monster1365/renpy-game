@@ -1,4 +1,4 @@
-screen setting_btn_component:
+screen setting_btn_component():
     button:
         action Jump("setting_label")
         

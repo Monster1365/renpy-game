@@ -1,33 +1,29 @@
+## 스케줄 실행 결과창 - core/actions.rpy의 run_schedules()가 띄운다.
+
 screen print_schedule_screen():
     button:
         align (0.5, 0.5)
-        
-        # 이중클릭을 막아줌
         action NullAction()
 
         frame:
-            xsize 800
+            xsize 1000
             ysize 700
             padding (20, 20, 20, 20)
             align (0.5, 0.5)
             background "#706ddb"
 
             vbox:
-                for result in now_schedule_result:
+                for result in latest_schedule_results:
                     hbox:
-                        text [result[0]]
+                        spacing 10
+                        text result["schedule"]
                         frame:
                             hbox:
+                                spacing 20
                                 vbox:
-                                    text [result[1]["time"]]
-                                    text [result[1]["pass_time"]]
-                                    # text [result[1]["p_rate"]]
-                                vbox:
-                                    if result[1]["status"]:
-                                        hbox:
-                                            for i in result[1]["status"]:
-                                                text i[0]
-                                                text ":"
-                                                text str(i[1])
-                                
-                                
+                                    text result["start_date"]
+                                    text result["end_date"]
+                                hbox:
+                                    spacing 15
+                                    for name, value in result["status"]:
+                                        text "[name]:[value]"

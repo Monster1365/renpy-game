@@ -1,10 +1,12 @@
+## 상단의 현재 날짜 (년 / 월 / 일)
+
 screen time_stamp_component():
     frame:
         hbox:
-            text "[player.times.current_year] /" style "test"
-            text "[player.times.current_month]  /"
-            text "[player.times.current_day]  /"
+            text "[player.date.year] /" style "date_year_text"
+            text "[player.date.month]  /"
+            text "[player.date.day]  /"
 
-style test:
+style date_year_text:
     color "#d87f7f"
     size 30

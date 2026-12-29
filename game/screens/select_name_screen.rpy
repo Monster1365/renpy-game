@@ -1,7 +1,5 @@
-## 이름 정하는 스크린 - init_setting_label에서 call됌
-#
-#
+## 이름 확인 화면 - init_setting_label에서 부른다.
 
-screen select_name_screen(player_name):
+screen select_name_screen():
     frame:
-        textbutton "'[player_name]'으로 확정하시겠습니까?" action Return()
+        textbutton "'[player.profile.name]'으로 확정하시겠습니까?" action Return()

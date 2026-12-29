@@ -1,4 +1,6 @@
-screen menu_component:
+## 측면의 메뉴
+
+screen menu_component():
     vbox:
         xalign 0.0
         yalign 0.5
@@ -11,7 +13,5 @@ screen menu_component:
 
             has vbox
 
-            use menu_btn_component("status")
-            use menu_btn_component("schedule")
-            use menu_btn_component("inventory")
-            use menu_btn_component("outing")
+            for option in MENU_LABELS:
+                use menu_btn_component(option)

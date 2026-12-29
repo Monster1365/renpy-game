@@ -1,16 +1,20 @@
-## schedule 팝업 컴포넌트
-#
-#
+## schedule 팝업
+##
+## 왼쪽  : 예약한 스케줄 목록과 버튼 설명
+## 오른쪽: 상태에 따라 셋 중 하나
+##   1. 분류를 골랐다            -> 그 분류의 스케줄 버튼과 "삭제하기"
+##   2. 예약이 꽉 찼다 (3개)     -> "돌아가기" / "실행하기"
+##   3. 그 외                    -> 분류 선택 (학습 / 휴식 / 무사수행)
 
-screen schedule_component:
-    default nowCondition = ""
+screen schedule_component():
+    # 예약이 꽉 찬 뒤 "돌아가기"를 눌러 고치는 중인지
+    default is_editing = False
 
-    # button으로 감싸주는 이유는 plain_screen의 클릭과 중복돼서 현재 창이 닫히는걸 방지하려고
-    # 왼쪽 요소
+    $ is_full = len(schedule_queue) >= MAX_SCHEDULES
+
+    # 왼쪽
     button:
         align (0.3, 0.5)
-        
-        # 이중클릭을 막아줌
         action NullAction()
 
         frame:
@@ -32,28 +36,23 @@ screen schedule_component:
                     vbox:
                         spacing 10
 
-                        if scheduleList:
-                            for i in scheduleList:
-                                text [schedule_options[i]["title"]]
-                        else:
+                        for schedule in schedule_queue:
+                            text schedule_options[schedule]["title"]
+
+                        if not schedule_queue:
                             text "schedule is empty..."
 
+                # 마우스를 올린 버튼의 tooltip
                 frame:
                     xsize 500
                     ysize 200
                     background "#aeeae8"
-                    
-                    # mouse를 hovor하면 tooltip이 생김
-                    $ tooltip = GetTooltip()
-                    if tooltip:
-                        text [tooltip]
-                    else:
-                        text "Nothing..."
-    
-    # 오른쪽 요소
+
+                    text (GetTooltip() or "Nothing...")
+
+    # 오른쪽
     button:
         align (1.0, 0.5)
-        
         action NullAction()
 
         frame:
@@ -61,20 +60,14 @@ screen schedule_component:
             ysize 700
             padding (20, 20)
             background "#706ddb"
-            
-            # scheduleSelect가 False값을 가지지 않으면 학습, 알바, 휴식, 무사수행 등을 띄움
-            if scheduleSelect and (len(scheduleList) < 3 or nowCondition == "back"):
+
+            # 1. 고른 분류의 스케줄 버튼
+            if selected_schedule_category and (not is_full or is_editing):
                 vbox:
                     spacing 30
                     align (0.5, 0.5)
 
-                    # 분기 나눠서 컴포넌트를 화면에 띄움
-                    if scheduleSelect == "study":
-                        use study_component
-                    elif scheduleSelect == "rest":
-                        use rest_component
-                    elif scheduleSelect == "adventure":
-                        use adventure_component
+                    use schedule_list_component(selected_schedule_category)
 
                     frame:
                         xsize 430
@@ -82,76 +75,50 @@ screen schedule_component:
                         ypadding 10
                         background "#696880"
 
-                        vbox:
-                            xalign 0.5
-                            yalign 0.5
-                            spacing 10
-                            button:
-                                xsize 430
-                                ysize 100
-                                xpadding 10
-                                ypadding 10
-                                background "#cac9e5"
+                        button:
+                            align (0.5, 0.5)
+                            xsize 430
+                            ysize 100
+                            xpadding 10
+                            ypadding 10
+                            background "#cac9e5"
 
-                                text "삭제하기"
-                                if nowCondition == "back":
-                                    action [DeleteSchedule(), SetScreenVariable("nowCondition", "")]
-                                else:
-                                    action DeleteSchedule()
-            elif len(scheduleList) == 3 and nowCondition == "":
+                            text "삭제하기"
+                            action [Function(remove_last_schedule), SetLocalVariable("is_editing", False)]
+
+            # 2. 실행 확인
+            elif is_full and not is_editing:
                 vbox:
                     spacing 10
                     align (0.0, 0.5)
 
-                    button:
-                        xsize 500
-                        ysize 150
-                        background "#aaa9ca"
-                        tooltip "돌아가시겠습니까?"
-                        text "돌아가기"
-                        action SetScreenVariable("nowCondition", "back")
-                    button:
-                        xsize 500
-                        ysize 150
-                        background "#aaa9ca"
-                        tooltip "실행하시겠습니까?"
-                        text "실행하기"
-                        action [
-                            SetScreenVariable("nowCondition", ""),
-                            SetScreenVariable("scheduleSelect", ""),
-                            Function(clearSchedule),
-                            Hide("schedule_component"),
-                            Hide("plain_screen"),
-                            Function(goSchedule, scheduleList),
-                        ]
-            
-            # scheduleSelect가 False값이면 선택창 띄움
+                    use schedule_wide_button("돌아가기", "돌아가시겠습니까?", SetLocalVariable("is_editing", True))
+                    use schedule_wide_button("실행하기", "실행하시겠습니까?", [
+                        SetVariable("selected_schedule_category", ""),
+                        Function(run_schedules),
+                    ])
+
+            # 3. 분류 선택
             else:
                 vbox:
                     spacing 10
-                    xalign 0.5
-                    yalign 0.5
+                    align (0.5, 0.5)
 
-                    button:
-                        xsize 500
-                        ysize 150
-                        background "#aaa9ca"
-                        tooltip "학습에 대한 설명..."
-                        text "학습"
-                        action [SetScreenVariable("scheduleSelect", "study"), Function(show_study_schedule_button)]
+                    use schedule_wide_button("학습", "학습에 대한 설명...", SetVariable("selected_schedule_category", "study"))
+                    use schedule_wide_button("휴식", "휴식에 대한 설명...", SetVariable("selected_schedule_category", "rest"))
 
-                    button:
-                        xsize 500
-                        ysize 150
-                        background "#aaa9ca"
-                        tooltip "휴식에 대한 설명..."
-                        text "휴식"
-                        action SetScreenVariable("scheduleSelect", "rest")
+                    # 무사수행 스케줄 데이터가 생기면 자동으로 켜진다.
+                    if get_schedules("adventure"):
+                        use schedule_wide_button("무사수행", "무사수행에 대한 설명...", SetVariable("selected_schedule_category", "adventure"))
+                    else:
+                        use schedule_wide_button("무사수행 (준비 중)", "아직 준비 중입니다.", NullAction())
 
-                    button:
-                        xsize 500
-                        ysize 150
-                        background "#aaa9ca"
-                        tooltip "무사수행에 대한 설명..."
-                        text "무사수행"
-                        action SetScreenVariable("scheduleSelect", "adventure")
+# 오른쪽 영역에서 쓰는 가로로 긴 버튼
+screen schedule_wide_button(title, description, click_action):
+    button:
+        xsize 500
+        ysize 150
+        background "#aaa9ca"
+        tooltip description
+        text title
+        action click_action

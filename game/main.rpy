@@ -10,8 +10,6 @@ label start:
     # TODO: 임시 대사. 필요한 에셋: 본편 도입부 대사
     system "대충 스토리가 나옴"
 
-    system "game/core/main_loop.rpy - main_loop 이동"
-
     show screen main_screen()
 
     jump main_loop

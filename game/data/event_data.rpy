@@ -15,7 +15,7 @@
 #   years     : [2026]             이 해에만. months와 함께 쓰면 놓쳤을 때 다시 볼 수 없다.
 #   months    : [3, 4, 5]          이 달에만
 #   status    : {"stress": 10}     스탯이 이 값 이상
-#   affection : {"character1": 20} 캐릭터의 호감도가 이 값 이상
+#   affection : {"character1": 20} 캐릭터가 플레이어에게 가지는 우정이 이 값 이상
 #   seen      : ["이벤트 이름"]    지난달까지 이 이벤트를 모두 봤음
 #   choices   : {"이벤트 이름": "선택"}  지난달까지 그 이벤트에서 이 선택지를 골랐음
 #   custom    : lambda: True / False     위의 조건으로 표현할 수 없을 때만 쓴다.

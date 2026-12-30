@@ -1,9 +1,9 @@
 # 인상도 조정창. 주요 인물이 나오는 이벤트가 끝나면 label play_schedule이 이벤트 화면 위에 띄운다.
 
 # character : main_character_data의 키
-# 관계(relation)와 호감(affection)은 서로 다른 값이라 따로 올리고 내린다.
+# 애정 / 증오(relation)와 우정(affection)은 서로 다른 값이라 따로 올리고 내린다.
 # 기회 IMPRESSION_CHANCES번은 두 값이 함께 나눠 쓰고, 모두 써야 확정할 수 있다.
-# 여기서는 값을 바꾸지 않고, 확정하면 (관계 변화량, 호감 변화량)을 돌려준다. 예: (2, -1)
+# 여기서는 값을 바꾸지 않고, 확정하면 (애정 / 증오 변화량, 우정 변화량)을 돌려준다. 예: (2, -1)
 screen impression_screen(character):
     default relation_change = 0
     default affection_change = 0
@@ -25,9 +25,9 @@ screen impression_screen(character):
             text "[name]에 대한 인상도" style "impression_text"
             text "남은 기회: [chances]번" style "impression_text"
 
-            use impression_row("관계", "relation_change", relation_change, impression.relation + relation_change, chances)
-            # 호감은 0 아래로 내려가지 않으므로, 0이면 내리기를 끈다.
-            use impression_row("호감", "affection_change", affection_change, impression.affection + affection_change, chances, minimum=0)
+            use impression_row("애정 / 증오", "relation_change", relation_change, impression.relation + relation_change, chances)
+            # 우정은 0 아래로 내려가지 않으므로, 0이면 내리기를 끈다.
+            use impression_row("우정", "affection_change", affection_change, impression.affection + affection_change, chances, minimum=0)
 
             textbutton "확정":
                 style "impression_button"
@@ -44,7 +44,7 @@ screen impression_row(label, variable, change, value, chances, minimum=None):
 
         text label:
             style "impression_text"
-            min_width 100
+            min_width 170
             yalign 0.5
 
         textbutton "내리기":

@@ -6,9 +6,13 @@
 # TODO: 2년이 지나면 엔딩으로 보내는 분기. 엔딩 조건이 정해지지 않았다.
 #       필요한 에셋: 엔딩 대사와 엔딩 이미지
 label main_loop:
+    # 직전 대사의 빈 대화창이 남지 않게 숨긴다.
+    window auto hide
 
-    system "main_loop 입니다."
+    # 넘기기가 켜진 채로 오면 대기 없이 무한 반복되므로 끈다.
+    $ config.skipping = None
 
-    system "다시 main_loop로 이동. 계속 반복."
+    # 대사 없이 메뉴 버튼을 기다린다. hard=True라서 빈 곳을 클릭해도 넘어가지 않는다.
+    $ renpy.pause(hard=True)
 
     jump main_loop

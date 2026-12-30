@@ -1,4 +1,4 @@
-# 스케줄 실행 결과창 - core/actions.rpy의 run_schedules()가 띄운다.
+# 스케줄 실행 결과창 - core/schedule_manager.rpy의 run_schedules()가 띄운다.
 
 screen print_schedule_screen():
     button:

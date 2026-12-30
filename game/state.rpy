@@ -16,6 +16,7 @@ default inventory = {name: Item(name) for name in item_data}
 # TODO: 아직 사용하지 않는다. 필요한 에셋: 인물별 이름, 대사, 스탠딩 이미지
 default main_characters = {name: MainCharacter(name) for name in main_character_data}
 
+
 # 화면 표시 ###################################################################
 
 # 메인 화면의 메뉴 표시 여부: True / False (메뉴 팝업이 열려 있는 동안 False)
@@ -23,6 +24,7 @@ default is_visible_menu = True
 
 # 메인 화면의 설정 버튼 표시 여부: True / False (설정창이 열려 있는 동안 False)
 default is_visible_setting_btn = True
+
 
 # 스케줄 ######################################################################
 
@@ -38,6 +40,13 @@ default latest_schedule_results = []
 # 지금까지 실행한 모든 결과. 실행할 때마다 latest_schedule_results가 하나씩 쌓인다. 개수 제한은 없다.
 default schedule_history = []
 
+
+# 이벤트 ######################################################################
+
+# 실행시킬 이벤트를 저장하는 리스트, 원소는 core/events 에서 추가되고 삭제됌
+default event_queue = []
+
+
 # 외출 ########################################################################
 
 # 고른 장소: "" (고르지 않음) 또는 outing_options의 키
@@ -48,6 +57,7 @@ default selected_outing_item = ""
 
 # 식당에서 먹고 오른 스탯 [(스탯 이름, 변화량)]. 비어 있으면 결과창이 닫힌 상태
 default meal_result = []
+
 
 # 무사수행 ####################################################################
 

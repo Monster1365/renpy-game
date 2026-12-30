@@ -1,6 +1,6 @@
-# 스케줄 실행 로직 (스탯 계산, 날짜 진행, 숙련도)
+# 스케줄 로직 전체: 예약 목록 관리와 실행 (스탯 계산, 날짜 진행, 숙련도)
 
-# 화면에서 직접 부르지 않고 actions.rpy의 run_schedules()를 거친다.
+# 화면은 아래쪽의 함수만 부르고, ScheduleManager는 run_schedules()가 쓴다.
 #
 # 스케줄 하나(7일)의 흐름: ScheduleManager.run()
 #   update_status()            바뀌는 스탯마다
@@ -11,6 +11,8 @@
 #   player.date.advance()      날짜
 
 init python:
+
+# 스케줄 실행 #################################################################
 
     class ScheduleManager:
 
@@ -113,3 +115,48 @@ init python:
 
             # [1, 2]처럼 중간 정수가 없으면 good은 둘 중 하나를 고른다.
             return renpy.random.choice(candidates or list(numbers))
+
+# 화면의 버튼이 부르는 함수 ###################################################
+
+    def clear_schedules():
+        renpy.store.schedule_queue = []
+
+    def add_schedule(schedule):
+        if len(schedule_queue) < MAX_SCHEDULES:
+            schedule_queue.append(schedule)
+
+    def remove_last_schedule():
+        if schedule_queue:
+            schedule_queue.pop()
+
+    def run_schedules():
+        """예약한 스케줄을 모두 실행하고 결과창을 띄운다."""
+        results = ScheduleManager().run_all(schedule_queue)
+        clear_schedules()
+
+        renpy.store.latest_schedule_results = results
+        schedule_history.append(results)
+
+        # 스케줄 화면이 떠 있던 plain_screen의 내용을 결과창으로 바꾼다.
+        renpy.show_screen("plain_screen", "print_schedule_screen")
+
+    def get_schedules(category):
+        """
+        스케줄 화면의 분류("study" / "rest" / "adventure")에 보여줄 스케줄 목록.
+        학습은 숙련도 종류마다 현재 레벨의 스케줄만 보여준다.
+        """
+        if category == "rest":
+            return REST_SCHEDULES
+        if category == "adventure":
+            return [name for name, option in schedule_options.items() if option["category"] == "adventure"]
+
+        available = []
+        for skill, level in player.skill.levels.items():
+            schedules = {
+                name: option["level"] for name, option in schedule_options.items()
+                if option["category"] == skill
+            }
+            # 현재 레벨의 스케줄이 아직 없으면 있는 것 중 가장 높은 레벨을 보여준다.
+            shown_level = min(level, max(schedules.values()))
+            available += [name for name, needed in schedules.items() if needed == shown_level]
+        return available

@@ -59,19 +59,22 @@
 <path d="M662 268V206H890V131" class="a" marker-end="url(#h)"/>
 <text x="897" y="187" class="l">입장</text>
 <path d="M950 129V238" class="a" marker-end="url(#h)"/>
-<rect x="390" y="462" width="170" height="56" rx="5" class="b"/>
-<text x="475.0" y="486" class="n m">actions</text>
-<text x="475.0" y="504" class="s m">버튼이 부르는 함수</text>
-<rect x="630" y="462" width="170" height="56" rx="5" class="b"/>
-<text x="715.0" y="486" class="n m">schedule_manager</text>
-<text x="715.0" y="504" class="s m">스탯, 날짜 계산</text>
+<rect x="385" y="462" width="120" height="56" rx="5" class="b"/>
+<text x="445.0" y="486" class="n m">outing_logic</text>
+<text x="445.0" y="504" class="s m">구매, 식사</text>
+<rect x="520" y="462" width="160" height="56" rx="5" class="b"/>
+<text x="600.0" y="486" class="n m">schedule_manager</text>
+<text x="600.0" y="504" class="s m">예약, 스탯, 날짜</text>
+<rect x="695" y="462" width="125" height="56" rx="5" class="b d"/>
+<text x="757.5" y="486" class="n m">events</text>
+<text x="757.5" y="504" class="s m">만드는 중</text>
 <rect x="835" y="462" width="130" height="56" rx="5" class="b"/>
 <text x="900.0" y="486" class="n m">adventure_logic</text>
 <text x="900.0" y="504" class="s m">이동, 카메라</text>
-<path d="M475 365V460" class="a" marker-end="url(#h)"/>
-<text x="484" y="415" class="l ">run_schedules, buy_item</text>
-<path d="M560 490H628" class="a" marker-end="url(#h)"/>
-<text x="581" y="482" class="l ">실행</text>
+<path d="M445 365V460" class="a" marker-end="url(#h)"/>
+<text x="454" y="415" class="l ">buy_item</text>
+<path d="M600 365V460" class="a" marker-end="url(#h)"/>
+<text x="609" y="415" class="l ">run_schedules</text>
 <path d="M900 355V460" class="a" marker-end="url(#h)"/>
 <text x="892" y="415" class="l e">매 프레임</text>
 <rect x="150" y="625" width="140" height="60" rx="5" class="b"/>
@@ -88,10 +91,10 @@
 <text x="831.5" y="660" class="n m">player_position</text>
 <path d="M290 655H338" class="a" marker-end="url(#h)"/>
 <text x="300" y="647" class="l ">생성</text>
-<path d="M475 518V616" class="a" marker-end="url(#h)"/>
-<path d="M715 518V616" class="a" marker-end="url(#h)"/>
+<path d="M445 518V616" class="a" marker-end="url(#h)"/>
+<path d="M600 518V616" class="a" marker-end="url(#h)"/>
 <path d="M890 518V616" class="a" marker-end="url(#h)"/>
-<text x="484" y="575" class="l">값 변경</text>
+<text x="609" y="575" class="l">값 변경</text>
 <path d="M360 618V367" class="a k" marker-end="url(#h2)"/>
 <text x="350" y="424" class="l e">화면에 표시</text>
 <path d="M360 402H225V357" class="a k" marker-end="url(#h2)"/>

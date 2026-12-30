@@ -36,7 +36,7 @@
 <text x="225.0" y="284.5" class="n m">main_screen</text>
 <text x="225.0" y="302.5" class="s m">날짜, 돈, 이름</text>
 <text x="225.0" y="320.5" class="s m">메뉴, 설정 버튼</text>
-<rect x="330" y="225" width="480" height="140" rx="5" class="b"/><text x="346" y="250" class="n">plain_screen</text><text x="452" y="250" class="s">팝업 바탕, 뒤로 가기 처리</text>
+<rect x="330" y="225" width="380" height="140" rx="5" class="b"/><text x="346" y="250" class="n">plain_screen</text><text x="452" y="250" class="s">팝업 바탕, 뒤로 가기 처리</text>
 <rect x="343" y="268" width="86" height="78" rx="5" class="c"/>
 <text x="386.0" y="303" class="n m">status</text>
 <text x="386.0" y="321" class="s m">스탯</text>
@@ -49,9 +49,9 @@
 <rect x="619" y="268" width="86" height="78" rx="5" class="c"/>
 <text x="662.0" y="303" class="n m">outing</text>
 <text x="662.0" y="321" class="s m">상점, 입장</text>
-<rect x="711" y="268" width="86" height="78" rx="5" class="c"/>
-<text x="754.0" y="303" class="n m">preferences</text>
-<text x="754.0" y="321" class="s m">설정</text>
+<rect x="714" y="240" width="112" height="115" rx="5" class="b"/>
+<text x="770.0" y="293" class="n m">setting_layout</text>
+<text x="770.0" y="313" class="s m">설정, 저장</text>
 <rect x="840" y="240" width="145" height="115" rx="5" class="b"/>
 <text x="912.5" y="284.5" class="n m">adventure_main</text>
 <text x="912.5" y="302.5" class="s m">맵, 플레이어</text>
@@ -62,8 +62,8 @@
 <text x="400" y="189" class="l ">메뉴 버튼으로 Jump</text>
 <path d="M650 129V223" class="a" marker-end="url(#h)"/>
 <text x="658" y="166" class="l ">call screen</text>
-<path d="M790 129V223" class="a" marker-end="url(#h)"/>
-<text x="798" y="166" class="l ">결과창</text>
+<path d="M790 129V180H680V223" class="a" marker-end="url(#h)"/>
+<text x="798" y="160" class="l ">결과창</text>
 <path d="M690 268V206H910V131" class="a" marker-end="url(#h)"/>
 <text x="903" y="187" class="l e">입장</text>
 <path d="M950 129V238" class="a" marker-end="url(#h)"/>

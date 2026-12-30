@@ -239,12 +239,8 @@ define gui.slot_button_text_selected_idle_color = gui.selected_color
 define gui.slot_button_text_selected_hover_color = gui.hover_color
 
 ## 저장 슬롯에 사용되는 썸네일의 너비와 높이입니다.
-define config.thumbnail_width = 160
-define config.thumbnail_height = 90
-
-## 저장 슬롯의 그리드(grid)에서 행(rows)과 열(columns)의 갯수입니다.
-define gui.file_slot_cols = 1
-define gui.file_slot_rows = 5
+define config.thumbnail_width = 640
+define config.thumbnail_height = 360
 
 
 ## 위치와 간격 ######################################################################
@@ -461,10 +457,6 @@ init python:
         gui.history_text_width = 1035
 
         gui.quick_button_text_size = 30
-
-        ## 파일 버튼 레이아웃.
-        gui.file_slot_cols = 2
-        gui.file_slot_rows = 2
 
         ## NVL-모드.
         gui.nvl_height = 255

@@ -1,4 +1,4 @@
-# 메뉴와 설정 버튼을 누르면 오는 label. 팝업을 열고, 닫힐 때까지 기다린다.
+# 메뉴 버튼을 누르면 오는 label. 팝업을 열고, 닫힐 때까지 기다린다.
 # 메뉴 버튼과의 연결은 data/constants.rpy의 MENU_LABELS에 있다.
 
 # 장면: 스탯을 보는 팝업
@@ -36,13 +36,4 @@ label outing_button_label:
 # 다음: main_loop
 label close_menu_popup:
     $ is_visible_menu = True
-    jump main_loop
-
-# 장면: 저장 칸과 환경설정 팝업
-# 진입: 메인 화면 하단의 설정 버튼
-# 다음: 팝업을 닫으면 main_loop
-label setting_label:
-    $ is_visible_setting_btn = False
-    call screen plain_screen("preferences")
-    $ is_visible_setting_btn = True
     jump main_loop

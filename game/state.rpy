@@ -23,9 +23,6 @@ default main_characters = {name: MainCharacter(name) for name in main_character_
 # 메인 화면의 메뉴 표시 여부: True / False (메뉴 팝업이 열려 있는 동안 False)
 default is_visible_menu = True
 
-# 메인 화면의 설정 버튼 표시 여부: True / False (설정창이 열려 있는 동안 False)
-default is_visible_setting_btn = True
-
 
 # 스케줄 ######################################################################
 

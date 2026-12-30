@@ -3,11 +3,8 @@
 
 # 장면: 스케줄 결과와 이벤트를 하나씩 재생. 주요 인물의 이벤트 뒤에는 인상도 조정창이 나온다.
 # 진입: 스케줄 팝업의 "실행하기" (actions_label.rpy의 schedule_button_label)
-# 다음: 큐가 비면 close_menu_popup
+# 다음: 큐가 비면 자동 저장한 뒤 close_menu_popup
 label play_schedule:
-    # 재생 도중 설정창을 열면 main_loop로 빠져나가므로 버튼을 숨긴다.
-    $ is_visible_setting_btn = False
-
     while playback_queue:
         $ current_playback = playback_queue.pop(0)
 
@@ -31,5 +28,9 @@ label play_schedule:
             call screen plain_screen("print_schedule_screen")
 
     $ current_playback = None
-    $ is_visible_setting_btn = True
+    $ is_visible_menu = True
+
+    # 한 달이 끝났으므로 자동 저장한다. 미리보기 그림에 메인 화면이 찍히도록 한 번 그린 뒤 저장한다.
+    $ renpy.pause(0.05)
+    $ autosave_month()
     jump close_menu_popup

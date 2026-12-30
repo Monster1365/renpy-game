@@ -226,7 +226,8 @@ screen quick_menu():
     ## 다른 화면 위에 표시되는지 확인합니다.
     zorder 100
 
-    if quick_menu:
+    # 팝업에서 바꾼 값은 팝업을 닫아야 저장에 남으므로, 팝업이 열린 동안은 숨긴다.
+    if quick_menu and not renpy.get_screen("plain_screen"):
 
         hbox:
             style_prefix "quick"
@@ -1197,7 +1198,8 @@ screen quick_menu():
 
     zorder 100
 
-    if quick_menu:
+    # 팝업에서 바꾼 값은 팝업을 닫아야 저장에 남으므로, 팝업이 열린 동안은 숨긴다.
+    if quick_menu and not renpy.get_screen("plain_screen"):
 
         hbox:
             style "quick_menu"

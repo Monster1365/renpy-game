@@ -9,6 +9,10 @@
 
 screen plain_screen(inner_screen):
 
+    # 팝업이 열린 동안에는 Esc나 우클릭으로도 저장 화면을 열 수 없게 한다.
+    # 퀵메뉴는 screens/main/screens.rpy에서 숨긴다.
+    key "game_menu" action NullAction()
+
     button:
         # 스케줄: 분류 안 -> 분류 선택
         if inner_screen == "schedule_component" and selected_schedule_category:

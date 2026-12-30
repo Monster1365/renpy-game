@@ -10,7 +10,8 @@ screen preferences():
         xsize 1700
         ysize 950
         style "center"
-        background "#c7d8b0"
+        background UI_PANEL
+        padding (40, 35)
 
         # 설정화면
         hbox:
@@ -21,8 +22,9 @@ screen preferences():
             # 세이브 파일 부분
             frame:
                 xsize 400
-                ysize 930
-                background "#6765a1"
+                ysize 870
+                background UI_INNER
+                padding (20, 15)
 
                 style "center"
                 use file_slots(_("저장하기"))
@@ -30,7 +32,7 @@ screen preferences():
             # 오른쪽 기타 설정 부분
             vbox:
                 xfill 1300
-                ysize 930
+                ysize 870
                 style "center"
 
                 # 오른쪽 위에 부분
@@ -39,8 +41,8 @@ screen preferences():
                     spacing 10
                     #box_wrap True
                     frame:
-                        xsize 300
-                        ysize 230
+                        xsize 360
+                        ysize 260
                         if renpy.variant("pc") or renpy.variant("web"):
 
                             vbox:
@@ -49,8 +51,8 @@ screen preferences():
                                 textbutton _("창 화면") action Preference("display", "window")
                                 textbutton _("전체 화면") action Preference("display", "fullscreen")
                     frame:
-                        xsize 300
-                        ysize 230
+                        xsize 360
+                        ysize 260
                         vbox:
                             style_prefix "check"
                             label _("넘기기")
@@ -61,12 +63,11 @@ screen preferences():
                         ## "radio_pref" 나 "check_pref" 를 추가하여 그 외에도 환경설정
                         ## 항목을 추가할 수 있습니다.
 
-                null height (4 * gui.pref_spacing)
+                null height gui.pref_spacing
 
                 vbox:
                     align (1.0, 0.0)
                     style_prefix "slider"
-                    box_wrap True
 
                     label _("텍스트 속도")
 

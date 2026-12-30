@@ -8,15 +8,14 @@ screen status_component():
         action NullAction()
 
         frame:
-            xsize 350
-            ysize 690
-            xpadding 20
-            ypadding 20
-            background "#706ddb"
+            xsize 400
+            ysize 720
+            style "ui_panel"
+            padding (35, 30)
 
             vbox:
                 spacing 15
-                text "status info"
+                text "status info" style "ui_title"
 
                 vbox:
                     spacing 10
@@ -24,5 +23,5 @@ screen status_component():
                     for label, name in STATUS_LABELS:
                         grid 2 1:
                             xfill True
-                            text "[label]:" color "#fff" xalign 0.0
-                            text str(player.status.get(name)) color "#fff" xalign 1.0
+                            text "[label]:" xalign 0.0
+                            text str(player.status.get(name)) color gui.accent_color xalign 1.0

@@ -15,14 +15,14 @@ screen impression_screen(character):
     frame:
         align (0.5, 0.4)
         xysize (900, 560)
-        padding (30, 30)
-        background "#706ddb"
+        style "ui_panel"
+        padding (30, 40)
 
         vbox:
             xfill True
             spacing 25
 
-            text "[name]에 대한 인상도" style "impression_text"
+            text "[name]에 대한 인상도" style "ui_title"
             text "남은 기회: [chances]번" style "impression_text"
 
             use impression_row("애정 / 증오", "relation_change", relation_change, impression.relation + relation_change, chances)
@@ -55,6 +55,7 @@ screen impression_row(label, variable, change, value, chances, minimum=None):
         text "[value]":
             style "impression_text"
             size 60
+            color gui.accent_color
             min_width 120
             yalign 0.5
 
@@ -64,18 +65,11 @@ screen impression_row(label, variable, change, value, chances, minimum=None):
             action [SetScreenVariable(variable, change + 1), SetScreenVariable("chances", chances - 1)]
 
 style impression_text is default:
-    color "#ffffff"
     xalign 0.5
     textalign 0.5
 
-style impression_button is default:
+style impression_button is ui_button:
     xalign 0.5
     xysize (210, 90)
-    background "#cac9e5"
-    hover_background "#ffffff"
-    insensitive_background "#8d8d8d"
 
-style impression_button_text is default:
-    color "#404040"
-    insensitive_color "#d9d9d9"
-    align (0.5, 0.5)
+style impression_button_text is ui_button_text

@@ -36,6 +36,6 @@ screen plain_screen(inner_screen):
         frame:
             xfill True
             yfill True
-            background "#45c18580"
+            background "#0b0a0db0"
 
             use expression inner_screen

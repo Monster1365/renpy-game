@@ -3,7 +3,7 @@
 
 screen middle_layout():
     frame:
-        background "#ffd5d5"
+        background UI_BACKGROUND
         yfill True
         xfill True
         ysize MIDDLE_LAYOUT_HEIGHT

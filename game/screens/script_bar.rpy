@@ -6,7 +6,7 @@
 # id "window", "namebox", "who", "what"은 Ren'Py가 대사를 출력할 때 찾는 이름이라 바꾸면 안 된다.
 screen script_bar(who, what):
     # 캐릭터 카드가 대화창 왼쪽을 덮으므로, 카드가 있으면 글자를 오른쪽으로 민다.
-    $ text_left = 40 + (CHARACTER_CARD_WIDTH - CONTENT_X if HasSideImage() else 0)
+    $ text_left = 55 + (CHARACTER_CARD_WIDTH - CONTENT_X if HasSideImage() else 0)
 
     window:
         id "window"
@@ -14,16 +14,16 @@ screen script_bar(who, what):
         anchor (0.0, 0.0)
         xfill False
         xysize (CONTENT_WIDTH, SCRIPT_BAR_HEIGHT)
-        background "#d9d9d9"
+        background "gui/ui/dialogue.png"
 
         if who is not None:
             window:
                 id "namebox"
                 style "namebox"
-                pos (text_left, 15)
+                pos (text_left, -28)
                 text who id "who"
 
         text what:
             id "what"
-            pos (text_left, 80)
-            xsize CONTENT_WIDTH - text_left - 40
+            pos (text_left, 60)
+            xsize CONTENT_WIDTH - text_left - 130

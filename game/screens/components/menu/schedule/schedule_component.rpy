@@ -20,9 +20,8 @@ screen schedule_component():
         frame:
             xsize 550
             ysize 700
-            padding (20, 20, 20, 20)
             align (0.5, 0.5)
-            background "#706ddb"
+            style "ui_panel"
 
             vbox:
                 spacing 20
@@ -31,7 +30,7 @@ screen schedule_component():
                 frame:
                     xsize 500
                     ysize 400
-                    background "#aeeae8"
+                    style "ui_inner"
 
                     vbox:
                         spacing 10
@@ -46,7 +45,7 @@ screen schedule_component():
                 frame:
                     xsize 500
                     ysize 200
-                    background "#aeeae8"
+                    style "ui_inner"
 
                     text (GetTooltip() or "Nothing...")
 
@@ -58,8 +57,7 @@ screen schedule_component():
         frame:
             xsize 550
             ysize 700
-            padding (20, 20)
-            background "#706ddb"
+            style "ui_panel"
 
             # 1. 고른 분류의 스케줄 버튼
             if selected_schedule_category and (not is_full or is_editing):
@@ -70,20 +68,16 @@ screen schedule_component():
                     use schedule_list_component(selected_schedule_category)
 
                     frame:
-                        xsize 430
-                        ysize 250
-                        ypadding 10
-                        background "#696880"
+                        style "ui_inner"
+                        xysize (480, 150)
 
                         button:
+                            style "ui_button"
                             align (0.5, 0.5)
-                            xsize 430
-                            ysize 100
-                            xpadding 10
-                            ypadding 10
-                            background "#cac9e5"
+                            xysize (430, 100)
 
-                            text "삭제하기"
+                            selected False
+                            text "삭제하기" style "ui_button_text"
                             action [Function(remove_last_schedule), SetLocalVariable("is_editing", False)]
 
             # 2. 실행 확인
@@ -93,7 +87,7 @@ screen schedule_component():
             elif is_full and not is_editing:
                 vbox:
                     spacing 10
-                    align (0.0, 0.5)
+                    align (0.5, 0.5)
 
                     use schedule_wide_button("돌아가기", "돌아가시겠습니까?", SetLocalVariable("is_editing", True))
                     use schedule_wide_button("실행하기", "실행하시겠습니까?", [
@@ -121,9 +115,9 @@ screen schedule_component():
 # 오른쪽 영역에서 쓰는 가로로 긴 버튼
 screen schedule_wide_button(title, description, click_action):
     button:
-        xsize 500
-        ysize 150
-        background "#aaa9ca"
+        style "ui_button"
+        xysize (490, 150)
+        selected False
         tooltip description
-        text title
+        text title style "ui_button_text"
         action click_action

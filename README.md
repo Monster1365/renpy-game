@@ -44,6 +44,7 @@
 - 캐릭터 추가: `data/character_data.rpy`에 `Character`와 `image side` 그림을 넣는다. 그 캐릭터가 말할 때만 대화창 왼쪽에 그림이 나온다.
 - 이벤트 그림 바꾸기: 이벤트 label에서 `show screen event_screen("assets/images/그림.png")`을 쓴다.
 - 아이템 추가: `data/item_data.rpy`에 항목을 추가한다. 상점과 인벤토리에 자동으로 나타난다.
+- UI 모양 바꾸기: 창과 버튼의 공용 스타일은 `screens/styles.rpy`, 색은 `gui.rpy`, 이미지는 `gui/`와 `gui/ui/`에 있다. 새 창은 `style "ui_panel"`, 새 버튼은 `style "ui_button"`을 쓴다.
 - 맵 이미지 교체: `data/constants.rpy`의 `MAP_IMAGE_WIDTH`, `MAP_IMAGE_HEIGHT`도 함께 고친다.
 
 `game/assets/`는 Git에 올라가지 않으므로, 새로 클론하면 이미지를 따로 넣어야 한다.

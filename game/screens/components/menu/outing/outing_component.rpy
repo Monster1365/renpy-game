@@ -10,9 +10,8 @@ screen outing_component():
         action NullAction()
 
         frame:
-            xsize 600
-            ysize 500
-            background "#db6dd4"
+            style "ui_panel"
+            xysize (600, 500)
 
     if selected_outing:
         use outing_choice_component(selected_outing)
@@ -24,10 +23,8 @@ screen outing_component():
             action NullAction()
 
             frame:
-                xsize 550
-                ysize 300
-                padding (20, 20)
-                background "#706ddb"
+                style "ui_panel"
+                xysize (570, 320)
 
                 grid 2 2:
                     spacing 10
@@ -36,5 +33,5 @@ screen outing_component():
                     for outing, option in outing_options.items():
                         button:
                             style "outing_cmp_button"
-                            text option["title"]
+                            text option["title"] style "ui_button_text"
                             action SetVariable("selected_outing", outing)

@@ -6,4 +6,4 @@ screen itembox(name):
         style "itembox"
         action NullAction()
 
-        text item_data[name]["title"]
+        text item_data[name]["title"] style "itembox_text"

@@ -16,11 +16,10 @@ screen outing_choice_component(outing):
             if category == "adventure":
                 button:
                     align (0.5, 0.5)
-                    xsize 200
-                    ysize 100
-                    background "#ceb1fc"
+                    style "ui_button"
+                    xysize (240, 100)
 
-                    text "test"
+                    text "test" style "ui_button_text"
                     action [
                         SetVariable("selected_outing", ""),
                         SetVariable("is_visible_menu", True),
@@ -40,5 +39,6 @@ screen outing_choice_component(outing):
                         if item["category"] == category:
                             button:
                                 style "outing_choice_cmp_button"
-                                text item["title"]
+                                text item["title"] style "ui_button_text"
+                                selected selected_outing_item == name
                                 action [SetVariable("selected_outing_item", name), Show("outing_buy_btn", item_name=name)]

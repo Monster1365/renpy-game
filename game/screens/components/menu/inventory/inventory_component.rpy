@@ -11,24 +11,23 @@ screen inventory_component():
         action NullAction()
 
         frame:
-            xsize 600
-            ysize 450
-            background "#706ddb"
+            style "ui_panel"
 
             vbox:
+                spacing 15
                 hbox:
                     spacing 10
                     xalign 0.5
-                    textbutton "Belongings" action SetLocalVariable("selected_tab", "belongings")
-                    textbutton "Clothes" action SetLocalVariable("selected_tab", "clothes")
+                    textbutton "Belongings" style "ui_button" action SetLocalVariable("selected_tab", "belongings")
+                    textbutton "Clothes" style "ui_button" action SetLocalVariable("selected_tab", "clothes")
 
                 use item_grid(selected_tab)
 
 # 가지고 있는 아이템 중 type이 item_type인 것만 보여준다.
 screen item_grid(item_type):
     frame:
-        xsize 600
-        ysize 400
+        style "ui_inner"
+        xysize (640, 400)
 
         vpgrid:
             cols 5

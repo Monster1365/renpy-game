@@ -256,6 +256,7 @@ style quick_button_text is button_text
 style quick_menu:
     xalign 0.5
     yalign 1.0
+    yoffset -20
 
 style quick_button:
     properties gui.button_properties("quick_button")
@@ -377,10 +378,10 @@ style main_menu_frame:
 
 style main_menu_vbox:
     xalign 1.0
-    xoffset -30
+    xoffset -80
     xmaximum 1200
     yalign 1.0
-    yoffset -30
+    yoffset -60
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)

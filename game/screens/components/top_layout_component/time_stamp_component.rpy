@@ -12,5 +12,4 @@ screen time_stamp_component():
             text "[day]  /"
 
 style date_year_text:
-    color "#d87f7f"
-    size 30
+    color gui.accent_color

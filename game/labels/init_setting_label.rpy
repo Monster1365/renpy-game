@@ -4,12 +4,15 @@
 # 저장되는 변수는 바뀌지 않고 결말에도 영향이 없다.
 screen confirm_skip():
     hbox:
-        spacing 10
-        button:
-            text "스킵 yes"
+        align (0.5, 0.5)
+        spacing 30
+        textbutton "스킵 yes":
+            style "ui_button"
+            xsize 260
             action Return(True)
-        button:
-            text "스킵 no"
+        textbutton "스킵 no":
+            style "ui_button"
+            xsize 260
             action Return(False)
 
 # 장면: 오프닝, 이름 정하기, 생일 정하기, 아이를 맡게 되는 프롤로그

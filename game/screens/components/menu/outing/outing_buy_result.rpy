@@ -9,11 +9,10 @@ screen outing_buy_result():
             style "outing_buy_result_frame"
 
             vbox:
-                ysize 200
-                spacing 3
+                align (0.5, 0.5)
+                spacing 8
 
                 for name, amount in meal_result:
                     frame:
                         xsize 500
-                        ysize 50
                         text "[name] = [amount]"

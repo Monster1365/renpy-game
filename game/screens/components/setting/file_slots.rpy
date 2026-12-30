@@ -52,12 +52,15 @@ screen file_slots(title):
                 button:
                     # 이게 저장 관련 된 듯
                     action FileAction(slot)
-                    has vbox
-                    add FileScreenshot(slot) xalign 0.5
-                    text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("빈 슬롯")):
-                        style "slot_time_text"
-                    text FileSaveName(slot):
-                        style "slot_name_text"
+                    has hbox:
+                        spacing 12
+                    add FileScreenshot(slot) yalign 0.5
+                    vbox:
+                        yalign 0.5
+                        text FileTime(slot, format=_("{#file_time}%Y.%m.%d\n%H:%M"), empty=_("빈 슬롯")):
+                            style "slot_time_text"
+                        text FileSaveName(slot):
+                            style "slot_name_text"
                     key "save_delete" action FileDelete(slot)
 
     ## 페이지 이동 버튼.

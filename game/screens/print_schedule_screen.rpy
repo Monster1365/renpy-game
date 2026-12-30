@@ -8,22 +8,25 @@ screen print_schedule_screen():
         action NullAction()
 
         frame:
-            xsize 1000
-            ysize 700
-            padding (20, 20, 20, 20)
+            style "ui_panel"
+            xsize 900
+            padding (45, 40)
             align (0.5, 0.5)
-            background "#706ddb"
 
-            hbox:
-                spacing 10
-                text result["schedule"]
+            vbox:
+                xfill True
+                spacing 25
+                text result["schedule"] style "ui_title"
+                text result["start_date"] + " ~ " + result["end_date"] xalign 0.5
+
                 frame:
-                    hbox:
-                        spacing 20
-                        vbox:
-                            text result["start_date"]
-                            text result["end_date"]
-                        hbox:
-                            spacing 15
-                            for name, value in result["status"]:
-                                text "[name]:[value]"
+                    style "ui_inner"
+                    xfill True
+
+                    vbox:
+                        spacing 12
+                        for name, value in result["status"]:
+                            fixed:
+                                yfit True
+                                text name
+                                text "[value]" color gui.accent_color xalign 1.0

@@ -9,7 +9,7 @@ screen schedule_list_component(category):
         for schedule in get_schedules(category):
             button:
                 style "schedule_cmp_button"
-                text schedule_options[schedule]["title"]
+                text schedule_options[schedule]["title"] style "ui_button_text"
 
                 # 예약이 꽉 차면 action이 없어 눌리지 않는다.
                 if len(schedule_queue) < MAX_SCHEDULES:

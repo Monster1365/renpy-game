@@ -6,12 +6,10 @@ screen menu_component():
         yalign 0.5
 
         frame:
-            xsize 200
-            ysize 400
-            padding (10, 10, 10, 10)
-            background "#706ddb"
+            style "ui_panel"
 
-            has vbox
+            has vbox:
+                spacing 10
 
             for option in MENU_LABELS:
                 use menu_btn_component(option)

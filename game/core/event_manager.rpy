@@ -67,6 +67,12 @@ init python:
         """지금 재생 중인 이벤트에서 고른 선택지를 기록한다. 이벤트 label의 menu에서 부른다."""
         event_choices[current_playback["content"]] = choice
 
+    def apply_impression(character, relation_change, affection_change):
+        """인상도 조정창(screens/impression_screen.rpy)에서 확정한 변화량을 적용한다."""
+        impression = main_characters[character].impression
+        impression.add_relation(relation_change)
+        impression.add_affection(affection_change)
+
 # 이벤트 데이터 검사 ##########################################################
 
 # 이벤트가 모두 등록된 뒤 게임을 켤 때 실행된다. 잘못된 이름이 있으면 바로 오류를 낸다.
@@ -84,6 +90,8 @@ init 2 python:
         for event, option in event_options.items():
             if not renpy.has_label(event):
                 raise Exception("이벤트 {}: 같은 이름의 label이 없습니다.".format(event))
+            if "character" in option and option["character"] not in main_character_data:
+                raise Exception("이벤트 {}: 없는 주요 인물입니다: {}".format(event, option["character"]))
             for key, need in option["when"].items():
                 if key not in condition_checks:
                     raise Exception("이벤트 {}: 없는 조건입니다: {}".format(event, key))

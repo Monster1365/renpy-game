@@ -13,7 +13,8 @@ default player = Player()
 default inventory = {name: Item(name) for name in item_data}
 
 # 주요 인물. 인물 이름 -> MainCharacter. relation은 음수도 되고 affection은 0 이상이다.
-# TODO: 아직 사용하지 않는다. 필요한 에셋: 인물별 이름, 대사, 스탠딩 이미지
+# relationship은 상대가 플레이어에게, impression은 플레이어가 상대에게 가지는 감정이다.
+# TODO: 필요한 에셋: 인물별 이름, 대사, 스탠딩 이미지
 default main_characters = {name: MainCharacter(name) for name in main_character_data}
 
 

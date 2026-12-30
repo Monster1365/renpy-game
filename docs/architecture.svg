@@ -3,29 +3,35 @@
 <rect x="0" y="440" width="1000" height="100" rx="6" fill="#a9a7f0"/><text x="16" y="470" class="t">규칙과 계산</text><text x="16" y="490" class="s">core</text>
 <rect x="0" y="600" width="1000" height="110" rx="6" fill="#b5ebe8"/><text x="16" y="630" class="t">상태</text><text x="16" y="650" class="s">state, models</text>
 <rect x="0" y="770" width="1000" height="90" rx="6" fill="#c9ffca"/><text x="16" y="800" class="t">고정 데이터</text><text x="16" y="820" class="s">data</text>
-<rect x="150" y="75" width="110" height="54" rx="5" class="b"/>
-<text x="205.0" y="98" class="n m">main</text>
-<text x="205.0" y="116" class="s m">start</text>
-<rect x="330" y="75" width="140" height="54" rx="5" class="b"/>
-<text x="400.0" y="98" class="n m">init_setting</text>
-<text x="400.0" y="116" class="s m">이름, 프롤로그</text>
-<rect x="530" y="75" width="120" height="54" rx="5" class="b"/>
-<text x="590.0" y="98" class="n m">main_loop</text>
-<text x="590.0" y="116" class="s m">반복</text>
-<rect x="710" y="75" width="125" height="54" rx="5" class="b"/>
-<text x="772.5" y="98" class="n m">actions_label</text>
-<text x="772.5" y="116" class="s m">팝업 열고 닫기</text>
-<rect x="870" y="75" width="115" height="54" rx="5" class="b"/>
-<text x="927.5" y="98" class="n m">adventure</text>
-<text x="927.5" y="116" class="s m">무사수행</text>
-<path d="M260 102H328" class="a" marker-end="url(#h)"/>
-<text x="283" y="94" class="l ">call</text>
-<path d="M205 75V38H570V73" class="a" marker-end="url(#h)"/>
-<text x="300" y="30" class="l ">설정이 끝나면 jump</text>
-<path d="M710 102H652" class="a" marker-end="url(#h)"/>
-<text x="668" y="94" class="l ">복귀</text>
-<path d="M927 75V38H610V73" class="a" marker-end="url(#h)"/>
-<text x="760" y="30" class="l ">복귀</text>
+<rect x="150" y="75" width="85" height="54" rx="5" class="b"/>
+<text x="192.5" y="98" class="n m">main</text>
+<text x="192.5" y="116" class="s m">start</text>
+<rect x="275" y="75" width="115" height="54" rx="5" class="b"/>
+<text x="332.5" y="98" class="n m">init_setting</text>
+<text x="332.5" y="116" class="s m">이름, 프롤로그</text>
+<rect x="440" y="75" width="95" height="54" rx="5" class="b"/>
+<text x="487.5" y="98" class="n m">main_loop</text>
+<text x="487.5" y="116" class="s m">반복</text>
+<rect x="585" y="75" width="120" height="54" rx="5" class="b"/>
+<text x="645.0" y="98" class="n m">actions_label</text>
+<text x="645.0" y="116" class="s m">팝업 열고 닫기</text>
+<rect x="745" y="75" width="115" height="54" rx="5" class="b"/>
+<text x="802.5" y="98" class="n m">play_schedule</text>
+<text x="802.5" y="116" class="s m">이벤트, 결과</text>
+<rect x="885" y="75" width="100" height="54" rx="5" class="b"/>
+<text x="935.0" y="98" class="n m">adventure</text>
+<text x="935.0" y="116" class="s m">무사수행</text>
+<path d="M235 102H273" class="a" marker-end="url(#h)"/>
+<text x="242" y="94" class="l ">call</text>
+<path d="M192 75V38H470V73" class="a" marker-end="url(#h)"/>
+<text x="270" y="30" class="l ">설정이 끝나면 jump</text>
+<path d="M585 102H537" class="a" marker-end="url(#h)"/>
+<text x="550" y="94" class="l ">복귀</text>
+<path d="M705 102H743" class="a" marker-end="url(#h)"/>
+<text x="711" y="94" class="l ">실행</text>
+<path d="M935 75V38H505V73" class="a" marker-end="url(#h)"/>
+<text x="690" y="30" class="l ">복귀</text>
+<path d="M802 75V38" class="a"/>
 <rect x="150" y="240" width="150" height="115" rx="5" class="b"/>
 <text x="225.0" y="284.5" class="n m">main_screen</text>
 <text x="225.0" y="302.5" class="s m">날짜, 돈, 이름</text>
@@ -52,22 +58,26 @@
 <text x="912.5" y="320.5" class="s m">방향키 입력</text>
 <path d="M190 129V238" class="a" marker-end="url(#h)"/>
 <text x="197" y="187" class="l ">show</text>
-<path d="M270 240V196H740V131" class="a" marker-end="url(#h)"/>
+<path d="M270 240V196H615V131" class="a" marker-end="url(#h)"/>
 <text x="400" y="189" class="l ">메뉴 버튼으로 Jump</text>
-<path d="M785 129V223" class="a" marker-end="url(#h)"/>
-<text x="793" y="166" class="l ">call screen</text>
-<path d="M662 268V206H890V131" class="a" marker-end="url(#h)"/>
-<text x="897" y="187" class="l">입장</text>
+<path d="M650 129V223" class="a" marker-end="url(#h)"/>
+<text x="658" y="166" class="l ">call screen</text>
+<path d="M790 129V223" class="a" marker-end="url(#h)"/>
+<text x="798" y="166" class="l ">결과창</text>
+<path d="M690 268V206H910V131" class="a" marker-end="url(#h)"/>
+<text x="903" y="187" class="l e">입장</text>
 <path d="M950 129V238" class="a" marker-end="url(#h)"/>
 <rect x="385" y="462" width="120" height="56" rx="5" class="b"/>
 <text x="445.0" y="486" class="n m">outing_logic</text>
 <text x="445.0" y="504" class="s m">구매, 식사</text>
-<rect x="520" y="462" width="160" height="56" rx="5" class="b"/>
-<text x="600.0" y="486" class="n m">schedule_manager</text>
-<text x="600.0" y="504" class="s m">예약, 스탯, 날짜</text>
-<rect x="695" y="462" width="125" height="56" rx="5" class="b d"/>
-<text x="757.5" y="486" class="n m">events</text>
-<text x="757.5" y="504" class="s m">만드는 중</text>
+<rect x="515" y="462" width="140" height="56" rx="5" class="b"/>
+<text x="585.0" y="486" class="n m">schedule_manager</text>
+<text x="585.0" y="504" class="s m">예약, 스탯, 날짜</text>
+<rect x="705" y="462" width="120" height="56" rx="5" class="b"/>
+<text x="765.0" y="486" class="n m">event_manager</text>
+<text x="765.0" y="504" class="s m">조건, 재생 큐</text>
+<path d="M655 490H703" class="a" marker-end="url(#h)"/>
+<text x="666" y="482" class="l ">검사</text>
 <rect x="835" y="462" width="130" height="56" rx="5" class="b"/>
 <text x="900.0" y="486" class="n m">adventure_logic</text>
 <text x="900.0" y="504" class="s m">이동, 카메라</text>
@@ -81,40 +91,46 @@
 <text x="220.0" y="651" class="n m">models</text>
 <text x="220.0" y="669" class="s m">클래스 정의</text>
 <rect x="340" y="618" width="600" height="74" rx="5" class="b"/><text x="356" y="660" class="n">state</text>
-<rect x="415" y="633" width="75" height="44" rx="5" class="c"/>
-<text x="452.5" y="660" class="n m">player</text>
-<rect x="498" y="633" width="90" height="44" rx="5" class="c"/>
-<text x="543.0" y="660" class="n m">inventory</text>
-<rect x="596" y="633" width="135" height="44" rx="5" class="c"/>
-<text x="663.5" y="660" class="n m">schedule_queue</text>
-<rect x="739" y="633" width="185" height="44" rx="5" class="c"/>
-<text x="831.5" y="660" class="n m">player_position</text>
+<rect x="407" y="633" width="65" height="44" rx="5" class="c"/>
+<text x="439.5" y="660" class="n m">player</text>
+<rect x="479" y="633" width="80" height="44" rx="5" class="c"/>
+<text x="519.0" y="660" class="n m">inventory</text>
+<rect x="566" y="633" width="118" height="44" rx="5" class="c"/>
+<text x="625.0" y="660" class="n m">schedule_queue</text>
+<rect x="691" y="633" width="118" height="44" rx="5" class="c"/>
+<text x="750.0" y="660" class="n m">playback_queue</text>
+<rect x="816" y="633" width="117" height="44" rx="5" class="c"/>
+<text x="874.5" y="660" class="n m">player_position</text>
 <path d="M290 655H338" class="a" marker-end="url(#h)"/>
 <text x="300" y="647" class="l ">생성</text>
 <path d="M445 518V616" class="a" marker-end="url(#h)"/>
 <path d="M600 518V616" class="a" marker-end="url(#h)"/>
+<path d="M765 518V616" class="a" marker-end="url(#h)"/>
 <path d="M890 518V616" class="a" marker-end="url(#h)"/>
 <text x="609" y="575" class="l">값 변경</text>
 <path d="M360 618V367" class="a k" marker-end="url(#h2)"/>
 <text x="350" y="424" class="l e">화면에 표시</text>
 <path d="M360 402H225V357" class="a k" marker-end="url(#h2)"/>
-<rect x="150" y="787" width="130" height="56" rx="5" class="b"/>
-<text x="215.0" y="811" class="n m">schedule_data</text>
-<text x="215.0" y="829" class="s m">스케줄 16종</text>
-<rect x="292" y="787" width="120" height="56" rx="5" class="b"/>
-<text x="352.0" y="811" class="n m">item_data</text>
-<text x="352.0" y="829" class="s m">아이템 20종</text>
-<rect x="424" y="787" width="120" height="56" rx="5" class="b"/>
-<text x="484.0" y="811" class="n m">outing_data</text>
-<text x="484.0" y="829" class="s m">장소 3곳</text>
-<rect x="556" y="787" width="110" height="56" rx="5" class="b"/>
-<text x="611.0" y="811" class="n m">constants</text>
-<text x="611.0" y="829" class="s m">상수</text>
-<rect x="690" y="787" width="130" height="56" rx="5" class="b d"/>
-<text x="755.0" y="811" class="n m">monster_data</text>
-<text x="755.0" y="829" class="s m">아직 안 씀</text>
-<rect x="832" y="787" width="130" height="56" rx="5" class="b d"/>
-<text x="897.0" y="811" class="n m">character_data</text>
-<text x="897.0" y="829" class="s m">아직 안 씀</text>
+<rect x="150" y="787" width="118" height="56" rx="5" class="b"/>
+<text x="209.0" y="811" class="n m">schedule_data</text>
+<text x="209.0" y="829" class="s m">스케줄 16종</text>
+<rect x="276" y="787" width="100" height="56" rx="5" class="b"/>
+<text x="326.0" y="811" class="n m">item_data</text>
+<text x="326.0" y="829" class="s m">아이템 20종</text>
+<rect x="384" y="787" width="105" height="56" rx="5" class="b"/>
+<text x="436.5" y="811" class="n m">outing_data</text>
+<text x="436.5" y="829" class="s m">장소 3곳</text>
+<rect x="497" y="787" width="100" height="56" rx="5" class="b"/>
+<text x="547.0" y="811" class="n m">event_data</text>
+<text x="547.0" y="829" class="s m">이벤트 조건</text>
+<rect x="605" y="787" width="90" height="56" rx="5" class="b"/>
+<text x="650.0" y="811" class="n m">constants</text>
+<text x="650.0" y="829" class="s m">상수</text>
+<rect x="715" y="787" width="118" height="56" rx="5" class="b d"/>
+<text x="774.0" y="811" class="n m">monster_data</text>
+<text x="774.0" y="829" class="s m">아직 안 씀</text>
+<rect x="841" y="787" width="125" height="56" rx="5" class="b"/>
+<text x="903.5" y="811" class="n m">character_data</text>
+<text x="903.5" y="829" class="s m">인물, 대사 그림</text>
 <path d="M978 540V768" class="a" marker-end="url(#h)"/>
 <text x="970" y="745" class="l e">읽기</text></svg>

@@ -8,11 +8,13 @@ label status_button_label:
     call screen plain_screen("status_component")
     jump close_menu_popup
 
-# 장면: 스케줄을 예약하고 실행하는 팝업. 실행하면 결과창으로 바뀐다.
+# 장면: 스케줄을 예약하고 실행하는 팝업
 # 진입: 메뉴의 schedule 버튼
-# 다음: 팝업을 닫으면 close_menu_popup
+# 다음: 실행하면 play_schedule, 그냥 닫으면 close_menu_popup
 label schedule_button_label:
     call screen plain_screen("schedule_component")
+    if _return == "run":
+        jump play_schedule
     jump close_menu_popup
 
 # 장면: 가진 아이템을 보는 팝업
@@ -30,7 +32,7 @@ label outing_button_label:
     jump close_menu_popup
 
 # 장면: 숨겼던 메뉴를 다시 켠다.
-# 진입: 위의 네 label에서 팝업이 닫힌 뒤
+# 진입: 위의 네 label에서 팝업이 닫힌 뒤, play_schedule이 끝난 뒤
 # 다음: main_loop
 label close_menu_popup:
     $ is_visible_menu = True

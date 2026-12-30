@@ -19,6 +19,15 @@ define TOP_LAYOUT_HEIGHT = 100
 define MIDDLE_LAYOUT_HEIGHT = 850
 define BOTTOM_LAYOUT_HEIGHT = 130
 
+# 이벤트 그림과 대화창의 왼쪽 위치와 너비
+define CONTENT_X = 185
+define CONTENT_WIDTH = 1516
+
+# 하단 대화창과, 그 왼쪽에 겹쳐 나오는 캐릭터 카드의 크기
+define SCRIPT_BAR_HEIGHT = 255
+define CHARACTER_CARD_WIDTH = 385
+define CHARACTER_CARD_HEIGHT = 387
+
 # 메뉴 ########################################################################
 
 # 메뉴 버튼 이름 -> 이동할 label (labels/actions_label.rpy)

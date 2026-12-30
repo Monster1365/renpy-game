@@ -94,24 +94,9 @@ style frame:
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 screen say(who, what):
-
-    window:
-        id "window"
-
-        if who is not None:
-
-            window:
-                id "namebox"
-                style "namebox"
-                text who id "who"
-
-        text what id "what"
-
-
-    ## 사이드 이미지가 있는 경우 글자 위에 표시합니다. 휴대폰 환경에서는 보이지
-    ## 않습니다.
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+    ## 대화창과 캐릭터 그림은 screens/script_bar.rpy, screens/character_image_card.rpy에 있습니다.
+    use script_bar(who, what)
+    use character_image_card
 
 
 ## Character 객체를 통해 스타일을 지정할 수 있도록 namebox를 사용할 수 있게 만듭
@@ -205,9 +190,13 @@ style input:
 screen choice(items):
     style_prefix "choice"
 
-    vbox:
-        for i in items:
-            textbutton i.caption action i.action
+    ## 이벤트 중에는 screens/event_screen.rpy의 선택지 칸에 보여줍니다.
+    if renpy.get_screen("event_screen"):
+        use event_choice(items)
+    else:
+        vbox:
+            for i in items:
+                textbutton i.caption action i.action
 
 
 style choice_vbox is vbox

@@ -34,17 +34,27 @@ default selected_schedule_category = ""
 # 실행을 기다리는 스케줄. schedule_options의 키가 0 ~ MAX_SCHEDULES개. 예: ["study1", "reading"]
 default schedule_queue = []
 
-# 방금 실행한 결과. 실행 전에는 비어 있고, 실행하면 MAX_SCHEDULES개. 형식은 ScheduleManager.run() 참고
-default latest_schedule_results = []
-
-# 지금까지 실행한 모든 결과. 실행할 때마다 latest_schedule_results가 하나씩 쌓인다. 개수 제한은 없다.
+# 지금까지 실행한 모든 결과. 한 달치 결과 목록이 하나씩 쌓인다. 개수 제한은 없다.
+# 결과의 형식은 ScheduleManager.run() 참고
 default schedule_history = []
 
 
-# 이벤트 ######################################################################
+# 이벤트와 결과 재생 ##########################################################
 
-# 실행시킬 이벤트를 저장하는 리스트, 원소는 core/events 에서 추가되고 삭제됌
-default event_queue = []
+# 플레이어에게 보여줄 장면을 순서대로 담은 큐. 스케줄 결과와 이벤트가 함께 들어간다.
+# core/event_manager.rpy에서 넣고 label play_schedule에서 앞부터 꺼낸다. 재생이 끝나면 빈 리스트.
+# 원소의 형식은 add_playback() 참고
+default playback_queue = []
+
+# 지금 보여주는 장면: None (재생 중이 아님) 또는 playback_queue에서 꺼낸 원소
+default current_playback = None
+
+# 플레이어가 본 이벤트. event_options의 키가 0개 이상이고 중복은 없다.
+default seen_events = []
+
+# 이벤트에서 고른 선택지. 이벤트 이름 -> record_choice()에 넣은 값. 예: {"char1_first_meet": "help"}
+# 선택지가 있고 이미 본 이벤트만 들어 있다. 이벤트의 조건과 대사가 달라지는 데 쓴다.
+default event_choices = {}
 
 
 # 외출 ########################################################################

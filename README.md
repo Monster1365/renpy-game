@@ -23,11 +23,24 @@
 - 점선 상자는 만드는 중이거나 아직 게임에서 쓰지 않는 부분이다.
 - 화면이 `data/`를 직접 읽는 선(아이템 이름, 스케줄 제목 등)은 생략했다.
 
+### 스케줄 실행 흐름
+
+1. 계산: `run_schedules()`가 한 달치를 한 번에 계산하면서, 보여줄 결과와 이벤트를 순서대로 `playback_queue`에 쌓는다.
+2. 재생: `label play_schedule`이 큐를 앞에서부터 하나씩 꺼내 보여준다.
+
+보여주는 순서는 `이벤트 → 결과 → 이벤트 → 결과 → 이벤트 → 결과 → 이벤트`다. 이벤트는 자리마다 조건에 맞는 것 중 하나를 랜덤으로 고르고, 없으면 건너뛴다.
+
+이벤트에서 바뀐 스탯과 고른 선택지는 다음 달 계산부터 영향을 준다.
+
 화면은 `core/`의 함수를 부르고, `core/`는 `data/`를 읽어 `state.rpy`의 변수를 바꾼다.
 
 ## 자주 하는 작업
 
 - 스케줄 추가: `data/schedule_data.rpy`에 항목을 추가한다. `category`를 `"adventure"`로 하면 무사수행 버튼이 켜진다.
+- 캐릭터 이벤트 추가: `data/events/`에 조건을 넣고, `labels/events/`에 같은 이름의 label을 만든다. 쓸 수 있는 조건은 `data/event_data.rpy`에 적혀 있다.
+- 공통 이벤트 추가: `data/event_data.rpy`에 조건을 넣고, `labels/event_labels.rpy`에 같은 이름의 label을 만든다.
+- 캐릭터 추가: `data/character_data.rpy`에 `Character`와 `image side` 그림을 넣는다. 그 캐릭터가 말할 때만 대화창 왼쪽에 그림이 나온다.
+- 이벤트 그림 바꾸기: 이벤트 label에서 `show screen event_screen("assets/images/그림.png")`을 쓴다.
 - 아이템 추가: `data/item_data.rpy`에 항목을 추가한다. 상점과 인벤토리에 자동으로 나타난다.
 - 맵 이미지 교체: `data/constants.rpy`의 `MAP_IMAGE_WIDTH`, `MAP_IMAGE_HEIGHT`도 함께 고친다.
 

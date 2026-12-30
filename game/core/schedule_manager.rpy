@@ -2,6 +2,10 @@
 
 # 화면은 아래쪽의 함수만 부르고, ScheduleManager는 run_schedules()가 쓴다.
 #
+# 한 달의 흐름: ScheduleManager.run_all()
+#   이벤트 -> 스케줄 -> 이벤트 -> 스케줄 -> 이벤트 -> 스케줄 -> 이벤트
+#   이벤트는 자리마다 최대 하나이고, 조건에 맞는 것이 없으면 건너뛴다. (core/event_manager.rpy)
+#
 # 스케줄 하나(7일)의 흐름: ScheduleManager.run()
 #   update_status()            바뀌는 스탯마다
 #     └ roll_amount()          하루치 변화량을 정한다
@@ -9,6 +13,10 @@
 #         └ amount_for_grade() 2) 등급에 맞는 숫자
 #   player.skill.record()      숙련도
 #   player.date.advance()      날짜
+#   add_playback("result")     결과를 재생 큐에 넣는다
+#
+# 계산은 여기서 한 달치를 모두 끝내고, 재생 큐에 쌓인 장면은
+# labels/play_schedule_label.rpy가 나중에 하나씩 보여준다.
 
 init python:
 
@@ -20,24 +28,34 @@ init python:
         ONCE_PER_WEEK = ["bond", "recall"]
 
         def run_all(self, schedules):
-            return [self.run(schedule) for schedule in schedules]
+            """스케줄을 차례로 계산하고, 그 앞뒤와 사이에 이벤트를 하나씩 넣는다."""
+            results = []
+            finished = None # 방금 끝난 스케줄
+            for schedule in schedules:
+                add_random_event(finished, upcoming=schedule)
+                results.append(self.run(schedule))
+                finished = schedule
+
+            if finished:
+                add_random_event(finished, upcoming=None)
+            return results
 
         def run(self, schedule):
-            """스케줄 하나를 실행하고 결과를 반환한다."""
+            """스케줄 하나를 계산해 재생 큐에 넣고, 결과를 반환한다."""
             start_date = player.date.to_text()
 
-            # TODO: 스케줄 시작 전 이벤트 검사
             status_result = self.update_status(schedule)
             player.skill.record(schedule)
             player.date.advance(DAYS_PER_SCHEDULE)
-            # TODO: 스케줄이 끝난 뒤 이벤트 검사
 
-            return {
+            result = {
                 "schedule": schedule,
                 "start_date": start_date,
                 "end_date": player.date.to_text(),
                 "status": status_result, # [(스탯 이름, 실행 후의 값)]
             }
+            add_playback("result", result)
+            return result
 
         def update_status(self, schedule):
             """스탯을 바꾸고 [(스탯 이름, 바뀐 뒤의 값)]을 반환한다."""
@@ -130,15 +148,9 @@ init python:
             schedule_queue.pop()
 
     def run_schedules():
-        """예약한 스케줄을 모두 실행하고 결과창을 띄운다."""
-        results = ScheduleManager().run_all(schedule_queue)
+        """예약한 스케줄을 모두 계산한다. 보여주는 것은 label play_schedule이 한다."""
+        schedule_history.append(ScheduleManager().run_all(schedule_queue))
         clear_schedules()
-
-        renpy.store.latest_schedule_results = results
-        schedule_history.append(results)
-
-        # 스케줄 화면이 떠 있던 plain_screen의 내용을 결과창으로 바꾼다.
-        renpy.show_screen("plain_screen", "print_schedule_screen")
 
     def get_schedules(category):
         """

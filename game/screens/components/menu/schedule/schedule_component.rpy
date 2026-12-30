@@ -99,6 +99,8 @@ screen schedule_component():
                     use schedule_wide_button("실행하기", "실행하시겠습니까?", [
                         SetVariable("selected_schedule_category", ""),
                         Function(run_schedules),
+                        Hide("plain_screen"),
+                        Return("run"),
                     ])
 
             # 3. 분류 선택: selected_schedule_category가 바뀐다. 결말에는 영향이 없다.

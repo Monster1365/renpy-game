@@ -10,7 +10,8 @@
 default player = Player()
 
 # 가진 아이템. 아이템 이름 -> Item. item_data의 모든 아이템이 들어 있고 개수는 0 이상이다.
-default inventory = {name: Item(name) for name in item_data}
+# 장착한 장비는 칸(무기 / 갑옷)마다 최대 하나다. (core/inventory_logic.rpy)
+default inventory = create_inventory()
 
 # 주요 인물. 인물 이름 -> MainCharacter. relation은 음수도 되고 affection은 0 이상이다.
 # relationship은 상대가 플레이어에게, impression은 플레이어가 상대에게 가지는 감정이다.

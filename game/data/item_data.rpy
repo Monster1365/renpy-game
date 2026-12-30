@@ -5,6 +5,7 @@
 # type     : 인벤토리 탭 ("belongings" 소지품 / "clothes" 장비)
 # category : 얻는 곳 ("restaurant" / "general_store" / "monster_drop")
 # price    : 사는 가격, sell: 파는 가격
+# slot     : 장착하는 칸 ("weapon" 무기 / "armor" 갑옷). 장비에만 적는다.
 # status   : 사용하거나 장착했을 때의 스탯 변화량
 
 init python:
@@ -144,6 +145,7 @@ init python:
             "price": 400,
             "sell": 0,
             "is_equippable": True,
+            "slot": "weapon",
             "is_consumable": False,
             "status": {},
             "heal": 0,
@@ -160,6 +162,7 @@ init python:
             "price": 1000,
             "sell": 0,
             "is_equippable": True,
+            "slot": "weapon",
             "is_consumable": False,
             "status": {},
             "heal": 0,
@@ -176,6 +179,7 @@ init python:
             "price": 2500,
             "sell": 0,
             "is_equippable": True,
+            "slot": "weapon",
             "is_consumable": False,
             "status": {},
             "heal": 0,
@@ -192,6 +196,7 @@ init python:
             "price": 800,
             "sell": 0,
             "is_equippable": True,
+            "slot": "armor",
             "is_consumable": False,
             "status": {},
             "heal": 0,
@@ -208,6 +213,7 @@ init python:
             "price": 1500,
             "sell": 0,
             "is_equippable": True,
+            "slot": "armor",
             "is_consumable": False,
             "status": {},
             "heal": 0,
@@ -224,6 +230,7 @@ init python:
             "price": 3400,
             "sell": 0,
             "is_equippable": True,
+            "slot": "armor",
             "is_consumable": False,
             "status": {},
             "heal": 0,
@@ -240,6 +247,7 @@ init python:
             "price": 5000,
             "sell": 0,
             "is_equippable": True,
+            "slot": "armor",
             "is_consumable": False,
             "status": {
                 "attraction": 120,

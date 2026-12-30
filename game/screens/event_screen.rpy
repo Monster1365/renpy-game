@@ -23,16 +23,20 @@ screen event_screen(picture=None):
                 align (0.5, 0.5)
 
 # 이벤트 중의 선택지. choice 화면(screens/main/screens.rpy)이 event_screen이 켜져 있을 때 부른다.
+# 선택지마다 테두리가 하나씩 있다.
 screen event_choice(items):
-    frame:
-        pos (1333, 298)
-        xysize (486, 510)
-        style "ui_panel"
+    vbox:
+        pos (1650, 472)
+        anchor (1.0, 0.5)
+        spacing 20
 
-        vbox:
-            align (0.5, 0.5)
-            spacing 12
-            for item in items:
-                textbutton item.caption:
-                    style "ui_row_button"
-                    action item.action
+        for item in items:
+            textbutton item.caption:
+                style "event_choice_button"
+                action item.action
+
+style event_choice_button is ui_button:
+    xsize 486
+    yminimum 100
+
+style event_choice_button_text is ui_button_text

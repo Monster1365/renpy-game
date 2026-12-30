@@ -9,8 +9,8 @@
 
 screen plain_screen(inner_screen):
 
-    # 팝업이 열린 동안에는 Esc나 우클릭으로도 저장 화면을 열 수 없게 한다.
-    # 퀵메뉴는 screens/main/screens.rpy에서 숨긴다.
+    # 팝업이 열린 동안에는 Esc나 우클릭으로 저장 화면을 열 수 없게 한다.
+    # 팝업에서 바꾼 값은 팝업을 닫아야 저장에 남는다.
     key "game_menu" action NullAction()
 
     button:

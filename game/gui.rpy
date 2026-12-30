@@ -194,11 +194,6 @@ define gui.confirm_button_text_hover_color = gui.dark_text_color
 
 define gui.page_button_borders = Borders(15, 6, 15, 6)
 
-define gui.quick_button_borders = Borders(15, 6, 15, 0)
-define gui.quick_button_text_size = 21
-define gui.quick_button_text_idle_color = gui.idle_small_color
-define gui.quick_button_text_selected_color = gui.accent_color
-
 ## 당신은 또한 설정된 이름의 변수를 추가함으로써 당신만의 커스텀을 추가할 수 있
 ## 습니다. 예를 들어, 다음 행의 주석 표시를 제거하여 탐색(navigation) 버튼의 너
 ## 비를 설정할 수 있습니다.
@@ -260,7 +255,7 @@ define gui.notify_ypos = 68
 define gui.choice_spacing = 33
 
 ## 메인과 게임 메뉴에서 네비게이션 섹션의 버튼들 간의 간격입니다.
-define gui.navigation_spacing = 6
+define gui.navigation_spacing = 14
 
 ## 환경 설정들 간의 간격을 제어합니다.
 define gui.pref_spacing = 15
@@ -418,13 +413,6 @@ define gui.language = "unicode"
 
 init python:
 
-    ## 이것은 휴대전화와 태블릿에서 쉽게 터치할 수 있도록 빠른(Quick) 버튼들의
-    ## 크기를 크게 합니다.
-    @gui.variant
-    def touch():
-
-        gui.quick_button_borders = Borders(60, 21, 60, 0)
-
     ## 이것은 휴대전화에서 다양한 GUI 요소들의 크기와 간격을 쉽게 보일 수 있도록
     ## 변경합니다.
     @gui.variant
@@ -450,13 +438,10 @@ init python:
         gui.choice_button_width = 1860
         gui.choice_button_text_size = 45
 
-        gui.navigation_spacing = 30
         gui.pref_button_spacing = 15
 
         gui.history_height = 285
         gui.history_text_width = 1035
-
-        gui.quick_button_text_size = 30
 
         ## NVL-모드.
         gui.nvl_height = 255

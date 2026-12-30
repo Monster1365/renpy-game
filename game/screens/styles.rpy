@@ -46,19 +46,6 @@ style ui_button_text is default:
     selected_color gui.dark_text_color
     insensitive_color gui.insensitive_color
 
-# 선택지처럼 세로로 쌓는 버튼. 왼쪽에 마름모가 붙는다.
-style ui_row_button is default:
-    background Frame("gui/ui/choice_idle.png", 20, 20)
-    hover_background Frame("gui/ui/choice_hover.png", 20, 20)
-    foreground Image("gui/ui/diamond_idle.png", xpos=22, yalign=0.5)
-    hover_foreground Image("gui/ui/diamond_hover.png", xpos=22, yalign=0.5)
-    padding (64, 18, 20, 18)
-    xfill True
-
-style ui_row_button_text is ui_button_text:
-    align (0.0, 0.5)
-    textalign 0.0
-
 # 화면별 크기 #################################################################
 
 style itembox is ui_button:

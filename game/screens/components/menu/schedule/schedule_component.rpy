@@ -1,6 +1,6 @@
 # schedule 팝업
 
-# 왼쪽  : 예약한 스케줄 목록과 버튼 설명
+# 왼쪽  : 예약한 스케줄 표와 설명창
 # 오른쪽: 상태에 따라 셋 중 하나
 #   1. 분류를 골랐다            -> 그 분류의 스케줄 버튼과 "삭제하기"
 #   2. 예약이 꽉 찼다 (3개)     -> "돌아가기" / "실행하기"
@@ -17,37 +17,32 @@ screen schedule_component():
         align (0.3, 0.5)
         action NullAction()
 
-        frame:
-            xsize 550
-            ysize 700
-            align (0.5, 0.5)
-            style "ui_panel"
+        vbox:
+            spacing 20
 
-            vbox:
-                spacing 20
-                align (0.5, 0.5)
+            # 예약 표: 스케줄마다 테두리가 하나씩 있고, 아직 고르지 않은 칸은 비어 있다.
+            frame:
+                style "ui_panel"
+                xysize (550, 480)
 
-                frame:
-                    xsize 500
-                    ysize 400
-                    style "ui_inner"
+                vbox:
+                    align (0.5, 0.5)
+                    spacing 14
 
-                    vbox:
-                        spacing 10
+                    for number in range(MAX_SCHEDULES):
+                        frame:
+                            style "ui_inner"
+                            xysize (490, 130)
 
-                        for schedule in schedule_queue:
-                            text schedule_options[schedule]["title"]
+                            if number < len(schedule_queue):
+                                text schedule_options[schedule_queue[number]]["title"] align (0.5, 0.5)
 
-                        if not schedule_queue:
-                            text "schedule is empty..."
+            # 설명창: 마우스를 올린 버튼의 tooltip
+            frame:
+                style "ui_panel"
+                xysize (550, 200)
 
-                # 마우스를 올린 버튼의 tooltip
-                frame:
-                    xsize 500
-                    ysize 200
-                    style "ui_inner"
-
-                    text (GetTooltip() or "Nothing...")
+                text (GetTooltip() or "Nothing...") align (0.5, 0.5)
 
     # 오른쪽
     button:

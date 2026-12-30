@@ -7,7 +7,7 @@ init python:
         def __init__(self, name, quantity=0, equipped=False):
             self.name = name          # item_data의 키
             self.quantity = quantity  # 가진 개수
-            self.equipped = equipped  # 장착 여부 (아직 사용하지 않음)
+            self.equipped = equipped  # 장착 여부: True / False
 
         def add_quantity(self, amount):
             self.quantity = max(0, self.quantity + amount)

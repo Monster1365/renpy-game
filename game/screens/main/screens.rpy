@@ -155,28 +155,54 @@ style say_dialogue:
 ## https://www.renpy.org/doc/html/screen_special.html#input
 
 screen input(prompt):
-    style_prefix "input"
-
-    window:
+    frame:
+        style "ui_panel"
+        align (0.5, 0.4)
+        padding (50, 45)
 
         vbox:
-            xanchor gui.dialogue_text_xalign
-            xpos gui.dialogue_xpos
-            xsize gui.dialogue_width
-            ypos gui.dialogue_ypos
+            spacing 25
 
             text prompt style "input_prompt"
-            input id "input"
 
-style input_prompt is default
+            hbox:
+                spacing 25
 
-style input_prompt:
-    xalign gui.dialogue_text_xalign
-    properties gui.text_properties("input_prompt")
+                frame:
+                    style "input_field"
+                    input id "input"
+
+                # 엔터를 누른 것과 같다.
+                textbutton _("결정"):
+                    style "input_button"
+                    action Function(renpy.queue_event, "input_enter")
+
+style input_prompt is default:
+    size 38
+
+style input_field is default:
+    xysize (560, 84)
+    padding (24, 0)
+    background "#e4dfda"
 
 style input:
-    xalign gui.dialogue_text_xalign
-    xmaximum gui.dialogue_width
+    yalign 0.5
+    color gui.dark_text_color
+    caret "input_caret"
+
+style input_button is ui_button:
+    xysize (170, 84)
+
+style input_button_text is ui_button_text
+
+# 입력 위치를 알려주는 깜빡이는 세로줄
+image input_caret:
+    Solid(gui.dark_text_color, xsize=3, ysize=44)
+    alpha 1.0
+    pause 0.5
+    alpha 0.0
+    pause 0.5
+    repeat
 
 
 ## Choice 스크린 ##################################################################
@@ -217,55 +243,6 @@ style choice_button_text is default:
     properties gui.text_properties("choice_button")
 
 
-## Quick Menu 스크린 ##############################################################
-##
-## 퀵메뉴는 게임 외 메뉴 접근성을 높여주기 위해 게임 내에 표시됩니다.
-
-screen quick_menu():
-
-    ## 다른 화면 위에 표시되는지 확인합니다.
-    zorder 100
-
-    # 팝업에서 바꾼 값은 팝업을 닫아야 저장에 남으므로, 팝업이 열린 동안은 숨긴다.
-    if quick_menu and not renpy.get_screen("plain_screen"):
-
-        hbox:
-            style_prefix "quick"
-            style "quick_menu"
-
-            textbutton _("되감기") action Rollback()
-            textbutton _("대사록") action ShowMenu('history')
-            textbutton _("넘기기") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("자동진행") action Preference("auto-forward", "toggle")
-            textbutton _("저장하기") action ShowMenu('save')
-            textbutton _("Q.저장하기") action QuickSave()
-            textbutton _("Q.불러오기") action QuickLoad()
-            textbutton _("설정") action ShowMenu('preferences')
-
-
-## 플레이어가 UI(스크린)을 일부러 숨기지 않는 한 퀵메뉴가 게임 내에 오버레이로
-## 출력되게 합니다.
-init python:
-    config.overlay_screens.append("quick_menu")
-
-default quick_menu = True
-
-style quick_menu is hbox
-style quick_button is default
-style quick_button_text is button_text
-
-style quick_menu:
-    xalign 0.5
-    yalign 1.0
-    yoffset -20
-
-style quick_button:
-    properties gui.button_properties("quick_button")
-
-style quick_button_text:
-    properties gui.text_properties("quick_button")
-
-
 ################################################################################
 ## Main과 Game Menu 스크린
 ################################################################################
@@ -277,7 +254,7 @@ style quick_button_text:
 
 screen navigation():
 
-    hbox:
+    vbox:
         style_prefix "navigation"
 
         xpos gui.navigation_xpos
@@ -321,15 +298,10 @@ screen navigation():
             textbutton _("종료하기") action Quit(confirm=not main_menu)
 
 
-style navigation_button is gui_button
-style navigation_button_text is gui_button_text
+style navigation_button is ui_button:
+    xysize (300, 84)
 
-style navigation_button:
-    size_group "navigation"
-    properties gui.button_properties("navigation_button")
-
-style navigation_button_text:
-    properties gui.text_properties("navigation_button")
+style navigation_button_text is ui_button_text
 
 
 ## Main Menu 스크린 ###############################################################
@@ -1190,26 +1162,6 @@ define bubble.expand_area = {
 style pref_vbox:
     variant "medium"
     xsize 675
-
-## 마우스가 없고 화면이 작을 가능성이 높으므로, 퀵메뉴 버튼의 크기를 키우고 가짓
-## 수를 줄입니다.
-screen quick_menu():
-    variant "touch"
-
-    zorder 100
-
-    # 팝업에서 바꾼 값은 팝업을 닫아야 저장에 남으므로, 팝업이 열린 동안은 숨긴다.
-    if quick_menu and not renpy.get_screen("plain_screen"):
-
-        hbox:
-            style "quick_menu"
-            style_prefix "quick"
-
-            textbutton _("되감기") action Rollback()
-            textbutton _("넘기기") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("자동진행") action Preference("auto-forward", "toggle")
-            textbutton _("메뉴") action ShowMenu()
-
 
 style window:
     variant "small"

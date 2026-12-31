@@ -56,6 +56,11 @@ style itembox is ui_button:
 style itembox_text is ui_button_text:
     size 22
 
+style itembox_equipped_text is itembox_text:
+    size 16
+    yalign 1.0
+    color gui.accent_color
+
 style schedule_cmp_button is ui_button:
     xysize (235, 100)
 

@@ -69,13 +69,13 @@ define config.has_voice = True
 
 ## 게임 메뉴에 진입하거나 나갑니다.
 
-define config.enter_transition = dissolve
-define config.exit_transition = dissolve
+define config.enter_transition = None
+define config.exit_transition = None
 
 
 ## 게임 메뉴 화면 사이입니다.
 
-define config.intra_transition = dissolve
+define config.intra_transition = None
 
 
 ## 게임이 로드된 후 사용되는 전환입니다.

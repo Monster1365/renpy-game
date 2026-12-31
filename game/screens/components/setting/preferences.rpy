@@ -5,6 +5,7 @@ screen system_setting():
     frame:
         style "ui_panel"
         pos (974, 35)
+        modal True
         xysize (863, 600)
         padding (35, 32)
 

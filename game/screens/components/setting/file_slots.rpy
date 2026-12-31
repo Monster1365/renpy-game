@@ -7,6 +7,7 @@ screen file_slots(selected):
     frame:
         style "ui_panel"
         pos (36, 35)
+        modal True
         xysize (842, 1000)
 
         vbox:

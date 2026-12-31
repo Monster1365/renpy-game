@@ -22,6 +22,10 @@ screen plain_screen(inner_screen):
         elif inner_screen == "schedule_component":
             action [Function(clear_schedules), Hide("plain_screen"), Return()]
 
+        # 인벤토리: 사용 버튼 팝업 -> 아이템 목록
+        elif inner_screen == "inventory_component" and selected_inventory_item:
+            action SetVariable("selected_inventory_item", "")
+
         # 외출: 식사 결과창 -> 구매창
         elif inner_screen == "outing_component" and meal_result:
             action [SetVariable("meal_result", []), Hide("outing_buy_result")]

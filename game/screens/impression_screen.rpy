@@ -29,10 +29,24 @@ screen impression_screen(character):
             # 우정은 0 아래로 내려가지 않으므로, 0이면 내리기를 끈다.
             use impression_row("우정", "affection_change", affection_change, impression.affection + affection_change, chances, minimum=0)
 
-            textbutton "확정":
-                style "impression_button"
-                sensitive chances == 0
-                action Return((relation_change, affection_change))
+            hbox:
+                xalign 0.5
+                spacing 30
+
+                # 수정: 올리고 내린 것을 모두 취소하고 기회를 되돌린다.
+                textbutton "수정":
+                    style "impression_button"
+                    sensitive chances < IMPRESSION_CHANCES
+                    action [
+                        SetScreenVariable("relation_change", 0),
+                        SetScreenVariable("affection_change", 0),
+                        SetScreenVariable("chances", IMPRESSION_CHANCES),
+                    ]
+
+                textbutton "확정":
+                    style "impression_button"
+                    sensitive chances == 0
+                    action Return((relation_change, affection_change))
 
 # 값 하나를 조정하는 줄. 버튼을 누르면 impression_screen의 변수가 바뀐다.
 # variable : 변화량을 담은 impression_screen의 변수 이름, change: 그 변수의 지금 값

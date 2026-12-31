@@ -70,7 +70,7 @@
 <rect x="385" y="462" width="120" height="56" rx="5" class="b"/>
 <text x="445.0" y="478" class="n m">outing_logic</text>
 <text x="445.0" y="494" class="n m">inventory_logic</text>
-<text x="445.0" y="511" class="s m">구매, 식사, 장착</text>
+<text x="445.0" y="511" class="s m">구매, 장착, 사용</text>
 <rect x="515" y="462" width="140" height="56" rx="5" class="b"/>
 <text x="585.0" y="486" class="n m">schedule_manager</text>
 <text x="585.0" y="504" class="s m">예약, 스탯, 날짜</text>
@@ -83,7 +83,7 @@
 <text x="900.0" y="486" class="n m">adventure_logic</text>
 <text x="900.0" y="504" class="s m">이동, 카메라</text>
 <path d="M445 365V460" class="a" marker-end="url(#h)"/>
-<text x="454" y="415" class="l ">buy_item, toggle_equip</text>
+<text x="454" y="415" class="l ">buy_item, use_item</text>
 <path d="M600 365V460" class="a" marker-end="url(#h)"/>
 <text x="609" y="415" class="l ">run_schedules</text>
 <path d="M900 355V460" class="a" marker-end="url(#h)"/>

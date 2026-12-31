@@ -29,11 +29,9 @@ label init_setting_label:
     # 이름 정하기: player.profile.name이 바뀐다. 빈칸이면 "name"을 쓴다.
     $ player.profile.name = renpy.input("당신의 이름은 무엇인가요?", default="name").strip() or "name"
 
-    # 생일 정하기 (건너뛰어도 바뀌는 변수는 없다)
-    # TODO: 생일을 입력받아 player.profile.birthday에 저장
-    call screen confirm_skip
-    if not _return:
-        call screen select_birthday_screen
+    # 생일 정하기: 달력에서 누른 날짜로 player.profile.birthday가 바뀐다.
+    call screen select_birthday_screen
+    $ player.profile.birthday = _return
 
     # 프롤로그 (건너뛰면 바로 start로 돌아간다. 바뀌는 변수는 없다)
     call screen confirm_skip

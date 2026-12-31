@@ -11,7 +11,7 @@ init python:
     class Profile:
         def __init__(self):
             self.name = "character"
-            self.birthday = None
+            self.birthday = None # 정하기 전에는 None, 정한 뒤에는 (월, 일). 예: (5, 3)
             self.age = 12
             self.money = 600
 

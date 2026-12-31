@@ -6,6 +6,10 @@
 # 개발 환경 표시 (아직 사용하지 않음)
 define ENV = "development"
 
+# 메인 메뉴에 보이는 게임 제목
+# TODO: 임시 제목. 정식 제목이 정해지면 바꾼다. 필요한 에셋: 제목 로고 이미지
+define GAME_TITLE = "title"
+
 # 시스템 대사를 말하는 캐릭터
 define system = Character('system', color="#c8ffc8")
 

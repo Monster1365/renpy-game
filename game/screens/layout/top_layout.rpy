@@ -2,7 +2,7 @@
 
 screen top_layout():
     frame:
-        background Frame("gui/ui/topbar.png", 10, 12)
+        background UI_BACKGROUND
         yfill True
         xfill True
         ysize TOP_LAYOUT_HEIGHT

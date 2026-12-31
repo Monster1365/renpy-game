@@ -8,7 +8,7 @@
 <text x="192.5" y="116" class="s m">start</text>
 <rect x="275" y="75" width="115" height="54" rx="5" class="b"/>
 <text x="332.5" y="98" class="n m">init_setting</text>
-<text x="332.5" y="116" class="s m">이름, 프롤로그</text>
+<text x="332.5" y="116" class="s m">이름, 생일</text>
 <rect x="440" y="75" width="95" height="54" rx="5" class="b"/>
 <text x="487.5" y="98" class="n m">main_loop</text>
 <text x="487.5" y="116" class="s m">반복</text>

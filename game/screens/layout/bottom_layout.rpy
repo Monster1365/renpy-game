@@ -2,7 +2,7 @@
 
 screen bottom_layout():
     frame:
-        background Frame("gui/ui/bottombar.png", 10, 12)
+        background UI_BACKGROUND
         yfill True
         xfill True
         ysize BOTTOM_LAYOUT_HEIGHT

@@ -317,53 +317,37 @@ screen main_menu():
 
     add gui.main_menu_background
 
-    ## 이 빈 프레임은 기본 메뉴를 어둡게 만듭니다.
-    frame:
-        style "main_menu_frame"
+    # 제목은 data/constants.rpy의 GAME_TITLE
+    add "gui/ui/title_ornament.png":
+        align (0.5, 0.35)
+        xysize (500, 377)
 
-    ## use 명령어로 스크린 내에 다른 스크린을 불러옵니다. 메인 메뉴 스크린의 내
-    ## 용물은 navigation 스크린에 있습니다.
-    use navigation
+    text GAME_TITLE:
+        style "main_menu_title"
 
-    if gui.show_name:
+    # 게임 종료는 설정 화면(components/setting/setting_layout.rpy)에 있다.
+    hbox:
+        style_prefix "main_menu"
 
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
+        textbutton "start" action Start()
+        textbutton "load" action ShowMenu("load")
+        textbutton "setting" action ShowMenu("preferences")
 
 
-style main_menu_frame is empty
-style main_menu_vbox is vbox
-style main_menu_text is gui_text
-style main_menu_title is main_menu_text
-style main_menu_version is main_menu_text
+style main_menu_title is default:
+    align (0.5, 0.405)
+    size 84
+    color gui.accent_color
 
-style main_menu_frame:
-    xsize 420
-    yfill True
+style main_menu_hbox:
+    align (0.5, 0.82)
+    spacing 180
 
-    background "gui/overlay/main_menu.png"
+style main_menu_button is ui_button:
+    xysize (340, 100)
 
-style main_menu_vbox:
-    xalign 1.0
-    xoffset -80
-    xmaximum 1200
-    yalign 1.0
-    yoffset -60
-
-style main_menu_text:
-    properties gui.text_properties("main_menu", accent=True)
-
-style main_menu_title:
-    properties gui.text_properties("title")
-
-style main_menu_version:
-    properties gui.text_properties("version")
+style main_menu_button_text is ui_button_text:
+    size 38
 
 
 ## Game Menu 스크린 ###############################################################
@@ -1178,10 +1162,6 @@ style check_button:
 style nvl_window:
     variant "small"
     background "gui/phone/nvl.png"
-
-style main_menu_frame:
-    variant "small"
-    background "gui/phone/overlay/main_menu.png"
 
 style game_menu_outer_frame:
     variant "small"

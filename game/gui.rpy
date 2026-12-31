@@ -269,9 +269,6 @@ define gui.page_spacing = 0
 ## 파일 슬롯들 간의 간격입니다.
 define gui.slot_spacing = 15
 
-## 메인 메뉴 글자의 위치입니다.
-define gui.main_menu_text_xalign = 1.0
-
 
 ## 프레임들 ########################################################################
 ##
